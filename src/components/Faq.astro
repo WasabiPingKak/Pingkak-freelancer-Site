@@ -1,0 +1,146 @@
+---
+const items = [
+  {
+    q: "我完全不懂技術，可以找你嗎？",
+    a: "可以。你只需要告訴我「你想做什麼」，技術的部分我來處理。我自己就是創作者，不會用你聽不懂的術語跟你溝通。",
+    open: true,
+  },
+  {
+    q: "不含視覺設計是什麼意思？",
+    a: "我負責「功能做出來、網站跑起來」，但配色、排版、插圖這些美術的部分不是我的專長。你可以自己準備設計稿，或者我幫你找設計師合作，設計費用另外算。",
+  },
+  {
+    q: "3 個月保固包含什麼？",
+    a: "交付後 3 個月內，如果網站有 bug（功能跟當初約定的不一樣），我免費修。但如果是「我想加新功能」或「我想改成另一個樣子」，那算新的案子。",
+  },
+  {
+    q: "網站做好之後的維護費用呢？",
+    a: "網站會部署在免費的雲端方案上，大部分情況不會有額外費用。如果你的流量大到超出免費額度，超出的部分由你自付（我會事先跟你說）。保固結束後如果需要修改或維護，按次計費。",
+  },
+  {
+    q: "價格為什麼是一個範圍？",
+    a: "因為同一類需求的複雜度差很多。比如「抽獎工具」，最簡單的轉盤可能 1,000 元，但如果要記錄結果、防重複、跟 OBS 連動，就會往上走。聊過需求之後我會給你明確報價。",
+  },
+];
+---
+
+<section id="faq" class="faq-section">
+  <div class="wrap faq-grid">
+    <div class="faq-left">
+      <span class="ds-eyebrow">// 常見問題</span>
+      <h2>先把<br />顧慮講清楚</h2>
+      <p>還有其他問題？直接<a href="#contact">聊聊</a>，我會老實回答。</p>
+    </div>
+    <div class="faq-list">
+      {items.map((item) => (
+        <details class="faq-item" open={item.open}>
+          <summary class="faq-question">
+            <span>{item.q}</span>
+            <span class="faq-toggle">+</span>
+          </summary>
+          <div class="faq-answer">
+            <p>{item.a}</p>
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq-section {
+    background: var(--surface-card);
+    border-top: 1px solid var(--border-subtle);
+  }
+  .faq-grid {
+    display: grid;
+    grid-template-columns: 0.7fr 1.3fr;
+    gap: 56px;
+    align-items: start;
+  }
+  .faq-left {
+    position: sticky;
+    top: 100px;
+  }
+  .faq-left h2 {
+    font-size: var(--fs-h2);
+    color: var(--ink-900);
+    margin: 14px 0 16px;
+    line-height: 1.2;
+  }
+  .faq-left p {
+    font-size: var(--fs-base);
+    line-height: 1.7;
+    color: var(--text-muted);
+  }
+  .faq-left a {
+    color: var(--text-link);
+    font-weight: 700;
+  }
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .faq-item {
+    background: var(--surface-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    transition: border-color var(--dur-base) var(--ease-out),
+      box-shadow var(--dur-base) var(--ease-out);
+  }
+  .faq-item[open] {
+    border-color: var(--wasabi-300);
+    box-shadow: var(--shadow-sm);
+  }
+  .faq-question {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+    cursor: pointer;
+    padding: 18px 22px;
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--text-strong);
+    line-height: 1.5;
+    list-style: none;
+  }
+  .faq-question::-webkit-details-marker { display: none; }
+  .faq-toggle {
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--ink-100);
+    color: var(--ink-500);
+    font-size: 17px;
+    line-height: 1;
+    transition: transform var(--dur-base) var(--ease-spring),
+      background var(--dur-base) var(--ease-out),
+      color var(--dur-base) var(--ease-out);
+  }
+  .faq-item[open] .faq-toggle {
+    transform: rotate(45deg);
+    background: var(--wasabi-500);
+    color: #fff;
+  }
+  .faq-answer {
+    padding: 0 22px 20px;
+  }
+  .faq-answer p {
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--text-body);
+  }
+  @media (max-width: 920px) {
+    .faq-grid { grid-template-columns: 1fr; gap: 32px; }
+    .faq-left { position: static; }
+  }
+</style>

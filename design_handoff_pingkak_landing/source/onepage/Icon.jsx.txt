@@ -1,0 +1,22 @@
+// Icon — thin wrapper over Lucide. Renders an <i data-lucide> the
+// global lucide.createIcons() pass converts to an SVG.
+function Icon({ name, size = 20, color = 'currentColor', strokeWidth = 2, style = {} }) {
+  return (
+    <i
+      data-lucide={name}
+      style={{ width: size, height: size, color, display: 'inline-flex', ...style }}
+      data-stroke={strokeWidth}
+    />
+  );
+}
+
+// Call after every render so freshly-mounted icons get drawn.
+function useLucide(dep) {
+  React.useEffect(() => {
+    if (window.lucide && window.lucide.createIcons) {
+      window.lucide.createIcons({ attrs: { 'stroke-width': 2 } });
+    }
+  });
+}
+
+Object.assign(window, { Icon, useLucide });

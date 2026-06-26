@@ -1,0 +1,66 @@
+// Hero — headline, positioning, CTAs, proof strip, ice-cube visual.
+function Hero() {
+  const { Button, Tag, StatPill } = window.FreelanceLandingPageDesignSystem_482ccc;
+  const floats = [
+    { tone: 'wasabi', label: '個人品牌頁', top: '8%', left: '4%' },
+    { tone: 'frost', label: '粉絲投稿系統', top: '24%', right: '-2%' },
+    { tone: 'heat', label: '資料導流站', bottom: '20%', left: '-4%' },
+    { tone: 'violet', label: '活動報名抽選', bottom: '6%', right: '8%' },
+    { tone: 'ink', label: '雲端部署代辦', top: '52%', right: '14%' },
+  ];
+  return (
+    <section id="top" style={{ position: 'relative', overflow: 'hidden', paddingTop: 40, paddingBottom: 'var(--section-gap)' }}>
+      {/* ambient wash */}
+      <div style={{ position: 'absolute', inset: 0, background:
+        'radial-gradient(120% 80% at 85% -10%, var(--frost-100), transparent 55%), radial-gradient(90% 70% at 5% 0%, var(--wasabi-50), transparent 50%)', pointerEvents: 'none' }} />
+      <div className="wrap hero-grid" style={{ position: 'relative', display: 'grid', gridTemplateColumns: '1.05fr 0.95fr', gap: 56, alignItems: 'center', paddingTop: 48 }}>
+        {/* left */}
+        <div>
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '6px 14px', borderRadius: 'var(--radius-pill)', background: 'var(--surface-card)', border: '1px solid var(--border-subtle)', boxShadow: 'var(--shadow-xs)', marginBottom: 26 }}>
+            <span style={{ width: 7, height: 7, borderRadius: '50%', background: 'var(--color-primary)' }} />
+            <span style={{ fontFamily: 'var(--font-mono)', fontSize: 12, letterSpacing: '0.04em', color: 'var(--text-body)' }}>VTuber × 後端工程師</span>
+          </div>
+          <h1 style={{ fontSize: 'var(--fs-display)', lineHeight: 1.08, letterSpacing: '-0.025em', color: 'var(--ink-900)', marginBottom: 22 }}>
+            卡在<span style={{ position: 'relative', whiteSpace: 'nowrap' }}>
+              <span style={{ position: 'relative', zIndex: 1 }}>技術</span>
+              <span style={{ position: 'absolute', left: '-2%', right: '-2%', bottom: '8%', height: '38%', background: 'var(--wasabi-200)', borderRadius: 4, zIndex: 0 }} />
+            </span>這一關？
+          </h1>
+          <p style={{ fontSize: 'var(--fs-lg)', lineHeight: 1.75, color: 'var(--text-body)', maxWidth: 482, marginBottom: 14 }}>
+            不管是部署上線、功能開發，還是做到一半過不去，<strong style={{ color: 'var(--text-strong)', fontWeight: 700 }}>技術的問題，交給專業的處理。</strong>
+          </p>
+          <p style={{ fontSize: 'var(--fs-base)', lineHeight: 1.7, color: 'var(--text-muted)', maxWidth: 462, marginBottom: 34 }}>
+            從技術顧問、AI 教學到委託開發，按你的需求選擇合作方式。
+          </p>
+          <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', marginBottom: 12 }}>
+            <Button as="a" href="#contact" variant="primary" size="lg" iconRight={<Icon name="arrow-right" size={18} />}>免費聊聊你的需求</Button>
+            <Button as="a" href="#services" variant="outline" size="lg">看服務與報價</Button>
+          </div>
+          <p style={{ fontSize: 13, color: 'var(--text-faint)', marginBottom: 40 }}>
+            諮詢不收費，確認需求後才報價。
+          </p>
+          <div style={{ display: 'flex', gap: 40 }}>
+            <StatPill value="20,000+" label="累計使用者" />
+            <div style={{ width: 1, background: 'var(--border-subtle)' }} />
+            <StatPill value="3" label="上線中的產品" tone="frost" />
+            <div style={{ width: 1, background: 'var(--border-subtle)' }} />
+            <StatPill value="3 個月" label="開發保固" tone="heat" />
+          </div>
+        </div>
+        {/* right — ice cube visual */}
+        <div className="hero-visual" style={{ position: 'relative', height: 440, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <div style={{ position: 'absolute', width: 300, height: 300, borderRadius: '50%', background: 'radial-gradient(circle, var(--frost-100), transparent 68%)', filter: 'blur(6px)' }} />
+          <img src="../../assets/logo-mark.svg" alt="山葵冰角 logo" style={{ width: 220, height: 220, position: 'relative', filter: 'drop-shadow(0 24px 40px rgba(34,45,38,0.18))' }} />
+          {floats.map((f, i) => (
+            <div key={i} style={{ position: 'absolute', top: f.top, left: f.left, right: f.right, bottom: f.bottom, animation: `floaty 6s ease-in-out ${i * 0.6}s infinite` }}>
+              <div style={{ boxShadow: 'var(--shadow-md)', borderRadius: 'var(--radius-pill)' }}>
+                <Tag tone={f.tone} dot>{f.label}</Tag>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+Object.assign(window, { Hero });

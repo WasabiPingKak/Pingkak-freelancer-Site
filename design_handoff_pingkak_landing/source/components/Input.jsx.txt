@@ -1,0 +1,37 @@
+import React from 'react';
+
+/**
+ * Input — labelled text field with frosted styling.
+ */
+export function Input({ label, hint, icon = null, type = 'text', style = {}, id, ...rest }) {
+  const [focus, setFocus] = React.useState(false);
+  const fid = id || `in-${Math.random().toString(36).slice(2, 8)}`;
+  return (
+    <label htmlFor={fid} style={{ display: 'flex', flexDirection: 'column', gap: '7px', ...style }}>
+      {label ? <span style={{ fontFamily: 'var(--font-sans)', fontSize: '13px', fontWeight: 700, color: 'var(--text-strong)' }}>{label}</span> : null}
+      <span style={{
+        display: 'flex', alignItems: 'center', gap: '10px',
+        background: 'var(--surface-card)',
+        border: `1.5px solid ${focus ? 'var(--border-focus)' : 'var(--border-subtle)'}`,
+        borderRadius: 'var(--radius-sm)', padding: '0 14px',
+        boxShadow: focus ? 'var(--ring)' : 'none',
+        transition: 'border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out)',
+      }}>
+        {icon ? <span style={{ display: 'inline-flex', width: '17px', height: '17px', color: 'var(--text-faint)' }}>{icon}</span> : null}
+        <input
+          id={fid}
+          type={type}
+          onFocus={() => setFocus(true)}
+          onBlur={() => setFocus(false)}
+          style={{
+            flex: 1, border: 'none', outline: 'none', background: 'transparent',
+            fontFamily: 'var(--font-sans)', fontSize: '15px', color: 'var(--text-strong)',
+            padding: '12px 0',
+          }}
+          {...rest}
+        />
+      </span>
+      {hint ? <span style={{ fontSize: '12px', color: 'var(--text-faint)' }}>{hint}</span> : null}
+    </label>
+  );
+}

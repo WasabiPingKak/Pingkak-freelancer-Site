@@ -1,0 +1,350 @@
+{
+  "categories": [
+    {
+      "id": "support",
+      "number": "01",
+      "title": "技術支援",
+      "subtitle": "適合自己有動手、卡在技術瓶頸的人",
+      "icon": "wrench",
+      "color": "ink",
+      "items": [
+        {
+          "title": "AI 協作顧問",
+          "description": "使用 AI 開發到一半遇到障礙，協助診斷問題、提供解決方向。",
+          "price": "1,000",
+          "unit": "/ 次",
+          "owned": false
+        },
+        {
+          "title": "健檢與修復",
+          "description": "現有網站或小工具的問題排查與修復。",
+          "price": "1,500 起",
+          "unit": "/ 次",
+          "owned": false
+        },
+        {
+          "title": "部署代辦",
+          "description": "已經做好的網站或工具，代為部署上線、設定網域，並提供後續自行更新的教學。",
+          "price": "3,000 ~ 8,000",
+          "unit": "元",
+          "owned": false,
+          "tiers": [
+            { "price": "~3,000", "label": "靜態網站上線" },
+            { "price": "~8,000", "label": "雲端服務+CI 設定" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "engage",
+      "number": "02",
+      "title": "互動工具",
+      "subtitle": "需要串金流或會員登入也做得到，費用依複雜度調整",
+      "icon": "messages-square",
+      "color": "frost",
+      "items": [
+        {
+          "title": "抽獎 / 轉盤 / 投票",
+          "description": "直播或活動用的互動小工具，也可以當 OBS 瀏覽器來源。",
+          "price": "1,000 ~ 3,000",
+          "unit": "元",
+          "owned": true,
+          "tiers": [
+            { "price": "~1,000", "label": "簡單轉盤" },
+            { "price": "~3,000", "label": "品牌化+OBS 連動" }
+          ]
+        },
+        {
+          "title": "加班台 / 集資進度條",
+          "description": "直播加時、目標集資的倒數或進度條，可當 OBS 來源。手動操作就能用，要串金流自動累計也行。",
+          "price": "3,000 ~ 8,000",
+          "unit": "元",
+          "owned": true,
+          "tiers": [
+            { "price": "~3,000", "label": "手動操作版" },
+            { "price": "~8,000", "label": "串金流自動累計" }
+          ]
+        },
+        {
+          "title": "粉絲投稿蒐集",
+          "description": "歌回點歌、Q&A 提問、繪圖投稿。有品牌感的提交頁面，附管理後台。",
+          "price": "3,000 ~ 8,000",
+          "unit": "元",
+          "owned": true,
+          "tiers": [
+            { "price": "~3,000", "label": "單純提交表單" },
+            { "price": "~8,000", "label": "附審核後台" }
+          ]
+        },
+        {
+          "title": "粉絲圖展示牆",
+          "description": "集中展示粉絲創作，支援投稿上傳和審核。",
+          "price": "3,000 ~ 10,000",
+          "unit": "元",
+          "owned": true,
+          "tiers": [
+            { "price": "~3,000", "label": "靜態展示頁" },
+            { "price": "~10,000", "label": "投稿上傳+審核機制" }
+          ]
+        },
+        {
+          "title": "會員系統",
+          "description": "粉絲用 Google 或 Twitch 帳號登入，有自己的個人頁面，你在後台看得到誰來過、互動過什麼。可以搭配點數累積、專屬內容、Discord 身分組等功能擴充。",
+          "price": "20,000 ~ 40,000",
+          "unit": "元",
+          "owned": true,
+          "tiers": [
+            { "price": "~20,000", "label": "純登入+個人頁" },
+            { "price": "~30,000", "label": "加點數或專屬內容" },
+            { "price": "~40,000", "label": "全套+Discord 身分組" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "event",
+      "number": "03",
+      "title": "活動與報名",
+      "icon": "party-popper",
+      "color": "violet",
+      "items": [
+        {
+          "title": "活動頁面",
+          "description": "週年慶、生日企劃、合作企劃的臨時頁面。活動結束可關閉。",
+          "price": "2,000 ~ 6,000",
+          "unit": "元",
+          "owned": true,
+          "tiers": [
+            { "price": "~2,000", "label": "單頁資訊" },
+            { "price": "~6,000", "label": "多區塊+倒數+互動元素" }
+          ]
+        },
+        {
+          "title": "報名 + 抽選系統",
+          "description": "線下聚會、簽名會的報名與公平抽選，附結果通知。",
+          "price": "2,000 ~ 10,000",
+          "unit": "元",
+          "owned": true,
+          "tiers": [
+            { "price": "~2,000", "label": "表單+隨機抽選" },
+            { "price": "~5,000", "label": "防重複+結果頁" },
+            { "price": "~10,000", "label": "自動通知+候補遞補" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "brand",
+      "number": "04",
+      "title": "品牌頁與網站",
+      "icon": "globe",
+      "color": "wasabi",
+      "items": [
+        {
+          "title": "現成網站調整",
+          "description": "已經有的網站（WordPress 或其他）要改版面、加功能、搬家或處理設定問題，都能接。",
+          "price": "2,000 ~ 8,000",
+          "unit": "元",
+          "owned": true,
+          "tiers": [
+            { "price": "~2,000", "label": "改文字圖片" },
+            { "price": "~5,000", "label": "加功能或改版面" },
+            { "price": "~8,000", "label": "搬家或大幅改版" }
+          ]
+        },
+{
+          "title": "個人品牌頁面",
+          "description": "把你的自介、作品、社群連結整理成一個專屬介紹頁。也能加直播排程、活動預告等區塊。含手機適配、網域設定。",
+          "price": "3,000 ~ 10,000",
+          "unit": "元",
+          "owned": true,
+          "tiers": [
+            { "price": "~3,000", "label": "單頁自介" },
+            { "price": "~10,000", "label": "多頁+作品集+動態效果" }
+          ]
+        },
+        {
+          "title": "一頁式服務網站",
+          "description": "像這個網站一樣：自介、服務項目、價目表、常見問題、聯絡表單，一頁搞定。含手機適配和網域設定。",
+          "price": "5,000 ~ 15,000",
+          "unit": "元",
+          "owned": true,
+          "tiers": [
+            { "price": "~5,000", "label": "基本區塊+靜態內容" },
+            { "price": "~15,000", "label": "附後台自己改文案、加作品集" }
+          ]
+        },
+        {
+          "title": "資料儀表板",
+          "description": "把散在各處的數據整理成一個看得懂的頁面：頻道成長、營收趨勢、活動成效，自動抓資料、定時更新。",
+          "price": "8,000 ~ 25,000",
+          "unit": "元",
+          "owned": true,
+          "tiers": [
+            { "price": "~8,000", "label": "單一資料來源+基本圖表" },
+            { "price": "~25,000", "label": "多來源+自動更新+篩選互動" }
+          ]
+        },
+        {
+          "title": "內容站 / 攻略站",
+          "description": "結構與自動更新機制都搭好的主題站，適合攻略、教學資源；內容怎麼經營由你決定。",
+          "price": "10,000 ~ 25,000",
+          "unit": "元",
+          "owned": true,
+          "tiers": [
+            { "price": "~10,000", "label": "靜態內容站" },
+            { "price": "~25,000", "label": "自動更新+搜尋+分類系統" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "automation",
+      "number": "05",
+      "title": "自動化與機器人",
+      "icon": "bot",
+      "color": "amber",
+      "items": [
+        {
+          "title": "自動化排程",
+          "description": "定時發佈內容、更新資料，或各種平台機器人（Discord、社群自動回覆等），依需求客製。",
+          "price": "5,000 ~ 15,000",
+          "unit": "元",
+          "owned": true,
+          "tiers": [
+            { "price": "~5,000", "label": "單一排程任務" },
+            { "price": "~15,000", "label": "多平台機器人" }
+          ]
+        },
+        {
+          "title": "開台自動通知",
+          "description": "一開台就自動到 Discord、X（推特）等地方發通知，不用每次手動貼連結，也不只靠 YouTube 訂閱通知。",
+          "price": "5,000 ~ 12,000",
+          "unit": "元",
+          "owned": true,
+          "tiers": [
+            { "price": "~5,000", "label": "單平台通知" },
+            { "price": "~12,000", "label": "多平台+自訂格式" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "donate",
+      "number": "06",
+      "title": "直播斗內與應援",
+      "icon": "hand-coins",
+      "color": "rose",
+      "items": [
+        {
+          "title": "加班台 / 倒數機器人",
+          "description": "斗內自動加直播時間、倒數計時，金額對應規則自訂，可當 OBS 來源。",
+          "price": "3,000 ~ 8,000",
+          "unit": "元",
+          "owned": true
+        },
+        {
+          "title": "斗內排行榜",
+          "description": "金額、禮物、點數、刷卡手速多維度排行，直播間與斗內頁面同步顯示。",
+          "price": "3,000 ~ 8,000",
+          "unit": "元",
+          "owned": true
+        },
+        {
+          "title": "選歌 / 點歌系統",
+          "description": "每首定價、Spotify / CSV 匯入、集資歌曲、許願歌曲、斗內解鎖。",
+          "price": "5,000 ~ 12,000",
+          "unit": "元",
+          "owned": true,
+          "tiers": [
+            { "price": "~5,000", "label": "手動歌單" },
+            { "price": "~12,000", "label": "Spotify 匯入+斗內解鎖" }
+          ]
+        },
+        {
+          "title": "OBS 斗內字卡 + 進度條",
+          "description": "自訂圖片、字體、多角色語音通知與動畫；目標累計進度條可綁金額、曲目、發票等變數。",
+          "price": "5,000 ~ 15,000",
+          "unit": "元",
+          "owned": true,
+          "tiers": [
+            { "price": "~5,000", "label": "基本文字通知" },
+            { "price": "~15,000", "label": "自訂動畫+多角色語音" }
+          ]
+        },
+        {
+          "title": "斗內數據報表",
+          "description": "斗內趨勢、粉絲行為分析、金流明細匯出 Excel，後台一站管理。",
+          "price": "5,000 ~ 15,000",
+          "unit": "元",
+          "owned": true,
+          "tiers": [
+            { "price": "~5,000", "label": "明細匯出" },
+            { "price": "~15,000", "label": "趨勢分析+粉絲行為報表" }
+          ]
+        },
+        {
+          "title": "斗內收款頁",
+          "description": "串綠界、歐付寶、PayPal，款項直接進你的帳戶；自動開立發票（載具/統編），無月費、無抽成、無收款上限。",
+          "price": "8,000 ~ 20,000",
+          "unit": "元",
+          "owned": true,
+          "tiers": [
+            { "price": "~8,000", "label": "單一金流" },
+            { "price": "~15,000", "label": "多金流串接" },
+            { "price": "~20,000", "label": "多金流+自動開發票" }
+          ]
+        },
+        {
+          "title": "忠誠點數系統",
+          "description": "跨平台點數累積、兌換任務、後台增減；資料庫是你的，不鎖在別人平台。",
+          "price": "20,000 ~ 40,000",
+          "unit": "元",
+          "owned": true,
+          "tiers": [
+            { "price": "~20,000", "label": "基本點數累積" },
+            { "price": "~40,000", "label": "跨平台+兌換任務+後台管理" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sell",
+      "number": "07",
+      "title": "銷售與金流",
+      "icon": "shopping-bag",
+      "color": "heat",
+      "items": [
+        {
+          "title": "數位商品小舖",
+          "description": "完整的數位商品販售網站：商品展示、金流串接（綠界/藍新）、購買後自動寄送下載連結。賣語音包、桌布、原創素材都適用。",
+          "price": "30,000 ~ 60,000",
+          "unit": "元",
+          "owned": true,
+          "tiers": [
+            { "price": "~30,000", "label": "幾項商品+金流" },
+            { "price": "~60,000", "label": "完整目錄+下載管理+後台上架" }
+          ]
+        },
+        {
+          "title": "實體周邊販售頁",
+          "description": "完整的實體商品販售網站：商品展示、規格選擇、金流串接，下單後自動通知你出貨。物流由你自理。",
+          "price": "30,000 ~ 60,000",
+          "unit": "元",
+          "owned": true,
+          "tiers": [
+            { "price": "~30,000", "label": "展示+訂購" },
+            { "price": "~60,000", "label": "庫存管理+多規格+後台上架" }
+          ]
+        },
+        {
+          "title": "訂閱制內容站",
+          "description": "你自己的訂閱平台，不用被額外抽成。粉絲付月費解鎖專屬內容（幕後花絮、語音、搶先看），你在後台管理內容和訂閱者。金流走綠界或藍新，手續費照第三方標準。",
+          "price": "60,000 ~ 120,000",
+          "unit": "元",
+          "owned": true
+        }
+      ]
+    }
+  ]
+}

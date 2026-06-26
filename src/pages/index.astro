@@ -1,0 +1,33 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Nav from "@/components/Nav.astro";
+import Hero from "@/components/Hero.astro";
+import Spectrum from "@/components/Spectrum.astro";
+import About from "@/components/About.astro";
+import Portfolio from "@/components/Portfolio.astro";
+import Services from "@/components/Services.astro";
+import Faq from "@/components/Faq.astro";
+import Contact from "@/components/Contact.astro";
+import Footer from "@/components/Footer.astro";
+
+import "@/styles/global.css";
+import "@/styles/layout.css";
+import "@/styles/components.css";
+---
+
+<BaseLayout
+  title="山葵冰角 PingKak — 幫你跨過技術這一關｜顧問・開發・部署"
+  description="後端工程師兼創作者，從技術顧問、協助開發到完整委託，幫你把想法變成能用的東西。諮詢免費，按需求選擇合作方式。"
+>
+  <Nav />
+  <main>
+    <Hero />
+    <Spectrum />
+    <Services />
+    <Portfolio />
+    <About />
+    <Faq />
+    <Contact />
+  </main>
+  <Footer />
+</BaseLayout>

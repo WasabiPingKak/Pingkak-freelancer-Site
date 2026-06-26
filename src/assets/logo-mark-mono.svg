@@ -1,0 +1,7 @@
+<svg width="120" height="120" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="山葵冰角 PingKak">
+  
+  <path d="M14 31 L50 52 L50 86 L14 65 Z" fill="currentColor" fill-opacity="0.85"></path>
+  <path d="M50 52 L86 31 L86 65 L50 86 Z" fill="currentColor" fill-opacity="0.6"></path>
+  <path d="M50 10 L86 31 L50 52 L14 31 Z" fill="currentColor"></path>
+  <path d="M50 10 L68 20.5 L50 31 L32 20.5 Z" fill="currentColor" fill-opacity="0.5"></path>
+</svg>

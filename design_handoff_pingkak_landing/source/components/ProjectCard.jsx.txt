@@ -1,0 +1,46 @@
+import React from 'react';
+import { Card } from '../core/Card.jsx';
+import { Tag } from '../core/Tag.jsx';
+import { StatPill } from './StatPill.jsx';
+
+/**
+ * ProjectCard — portfolio item for the 作品集 section.
+ * Shows name, tagline, two proof stats, and site/github links.
+ */
+export function ProjectCard({
+  name,
+  english,
+  tagline,
+  description,
+  stats = [],
+  site,
+  repo,
+  tone = 'wasabi',
+  style = {},
+  ...rest
+}) {
+  const accentMap = {
+    wasabi: 'var(--wasabi-500)', frost: 'var(--frost-400)', heat: 'var(--heat-500)',
+  };
+  return (
+    <Card elevation="sm" pad="lg" hover accent={accentMap[tone] || accentMap.wasabi} style={{ display: 'flex', flexDirection: 'column', gap: '18px', ...style }} {...rest}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+        <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', letterSpacing: '0.1em', color: 'var(--text-faint)' }}>{english}</span>
+        <h3 style={{ fontSize: 'var(--fs-h3)', color: 'var(--text-strong)' }}>{name}</h3>
+        {tagline ? <Tag tone={tone} size="sm">{tagline}</Tag> : null}
+      </div>
+      <p style={{ fontSize: '15px', lineHeight: 1.65, color: 'var(--text-body)', margin: 0, flex: 1 }}>{description}</p>
+      {stats.length ? (
+        <div style={{ display: 'flex', gap: '28px', paddingTop: '6px', borderTop: '1px solid var(--border-subtle)' }}>
+          {stats.map((s, i) => (
+            <StatPill key={i} value={s.value} label={s.label} tone={tone} />
+          ))}
+        </div>
+      ) : null}
+      <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap', fontSize: '13px', fontFamily: 'var(--font-mono)' }}>
+        {site ? <a href={`https://${site}`} style={{ color: 'var(--text-link)' }} target="_blank" rel="noreferrer">↗ {site}</a> : null}
+        {repo ? <a href={`https://${repo}`} style={{ color: 'var(--text-muted)' }} target="_blank" rel="noreferrer">{'</> '}{repo.replace('github.com/', '')}</a> : null}
+      </div>
+    </Card>
+  );
+}

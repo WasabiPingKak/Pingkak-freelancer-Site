@@ -1,0 +1,142 @@
+// Services — seven need-based categories, each a block of PriceCards.
+function Services() {
+  const { SectionLabel, PriceCard, Tag, Button } = window.FreelanceLandingPageDesignSystem_482ccc;
+  const cats = [
+    {
+      key: '01', title: '品牌頁與網站', tone: 'wasabi', icon: 'globe',
+      items: [
+        { title: '個人品牌頁面', blurb: '把你的自介、作品、社群連結整理成一個專屬介紹頁。含手機適配、網域設定。', price: '3,500 ~ 10,000' },
+        { title: '直播排程頁', blurb: '一個你能自己更新的直播排程頁，開台時間整理上去就好。', price: '3,000 ~ 6,000' },
+        { title: '內容站 / 攻略站', blurb: '結構與自動更新機制都搭好的主題站，適合攻略、教學資源；內容怎麼經營由你決定。', price: '10,000 ~ 25,000' },
+        { title: '現成網站調整', blurb: '已經有的網站（WordPress 或其他）要改版面、加功能、搬家或處理設定問題，都能接。', price: '2,000 ~ 8,000' },
+      ],
+    },
+    {
+      key: '02', title: '互動工具', tone: 'frost', icon: 'messages-square',
+      items: [
+        { title: '抽獎 / 轉盤 / 投票', blurb: '直播或活動用的互動小工具，也可以當 OBS 瀏覽器來源。', price: '1,000 ~ 3,000' },
+        { title: '粉絲投稿蒐集', blurb: '歌回點歌、Q&A 提問、繪圖投稿。有品牌感的提交頁面，附管理後台。', price: '3,000 ~ 8,000' },
+        { title: '粉絲圖展示牆', blurb: '集中展示粉絲創作，支援投稿上傳和審核。', price: '5,000 ~ 12,000' },
+        { title: '會員系統', blurb: '用 YouTube 或 Twitch 帳號登入的會員系統，含個人頁面與管理後台。', price: '18,000 ~ 40,000' },
+      ],
+    },
+    {
+      key: '03', title: '直播斗內與應援', tone: 'rose', icon: 'hand-coins',
+      items: [
+        { title: '斗內收款頁', blurb: '串綠界、歐付寶、PayPal，款項直接進你的帳戶；自動開立發票（載具/統編），無月費、無抽成、無收款上限。', price: '8,000 ~ 20,000' },
+        { title: 'OBS 斗內字卡 + 進度條', blurb: '自訂圖片、字體、多角色語音通知與動畫；目標累計進度條可綁金額、曲目、發票等變數。', price: '5,000 ~ 15,000' },
+        { title: '加班台 / 倒數機器人', blurb: '斗內自動加直播時間、倒數計時，金額對應規則自訂，可當 OBS 來源。', price: '3,000 ~ 8,000' },
+        { title: '斗內排行榜', blurb: '金額、禮物、點數、刷卡手速多維度排行，直播間與斗內頁面同步顯示。', price: '3,000 ~ 8,000' },
+        { title: '選歌 / 點歌系統', blurb: '每首定價、Spotify / CSV 匯入、集資歌曲、許願歌曲、斗內解鎖。', price: '5,000 ~ 12,000' },
+        { title: '斗內數據報表', blurb: '斗內趨勢、粉絲行為分析、金流明細匯出 Excel，後台一站管理。', price: '5,000 ~ 15,000' },
+        { title: '忠誠點數系統', blurb: '跨平台點數累積、兌換任務、後台增減；資料庫是你的，不鎖在別人平台。', price: '18,000 ~ 40,000' },
+      ],
+    },
+    {
+      key: '04', title: '銷售與金流', tone: 'heat', icon: 'shopping-bag',
+      items: [
+        { title: '數位商品小舖', blurb: '賣語音包、桌布、原創素材。包含商品展示頁和金流串接（綠界/藍新）。', price: '12,000 ~ 25,000' },
+        { title: '實體周邊販售頁', blurb: '壓克力、徽章、明信片等商品展示與訂購。包含金流串接，物流由委託方自理。', price: '12,000 ~ 25,000' },
+        { title: '付費會員 / 訂閱內容', blurb: '付費解鎖專屬內容的機制，含會員系統、金流串接、內容管理後台。', price: '25,000 ~ 45,000' },
+      ],
+    },
+    {
+      key: '05', title: '活動與報名', tone: 'violet', icon: 'party-popper',
+      items: [
+        { title: '活動頁面', blurb: '週年慶、生日企劃、合作企劃的臨時頁面。活動結束可關閉。', price: '2,000 ~ 6,000' },
+        { title: '報名 + 抽選系統', blurb: '線下聚會、簽名會的報名與公平抽選，附結果通知。', price: '5,000 ~ 12,000' },
+      ],
+    },
+    {
+      key: '06', title: '自動化與機器人', tone: 'amber', icon: 'bot',
+      items: [
+        { title: '自動化排程', blurb: '定時發佈內容、更新資料，或各種平台機器人（Discord、社群自動回覆等），依需求客製。', price: '5,000 ~ 15,000' },
+        { title: '開台自動通知', blurb: '一開台就自動到 Discord、X（推特）等地方發通知，不用每次手動貼連結，也不只靠 YouTube 訂閱通知。', price: '8,000 ~ 15,000' },
+      ],
+    },
+    {
+      key: '07', title: '技術支援', tone: 'ink', icon: 'wrench', sub: '適合自己有動手、卡在技術瓶頸的人',
+      items: [
+        { title: '部署代辦', blurb: '已經做好的網站或工具，代為部署上線、設定網域，並提供後續自行更新的教學。', price: '3,000 ~ 8,000' },
+        { title: 'AI 協作顧問', blurb: '使用 AI 開發到一半遇到障礙，協助診斷問題、提供解決方向。', price: '1,000 ~ 1,500', note: '/ 小時' },
+        { title: '技術顧問', blurb: '評估技術可行性、預估開發成本、建議執行方式。', price: '1,000 ~ 1,500', note: '/ 小時' },
+        { title: '健檢與修復', blurb: '現有網站的問題排查與修復。', price: '1,500', note: '起 / 次' },
+      ],
+    },
+  ];
+  const tintBg = { wasabi: 'var(--wasabi-100)', frost: 'var(--frost-100)', rose: '#fbe4ec', heat: 'var(--heat-100)', violet: '#f0e9fb', amber: '#fbf0d6', ink: 'var(--ink-100)' };
+  const tintFg = { wasabi: 'var(--wasabi-600)', frost: 'var(--frost-600)', rose: '#9e3358', heat: 'var(--heat-600)', violet: '#6b3fae', amber: '#8a6312', ink: 'var(--ink-700)' };
+
+  return (
+    <section id="services" style={{ paddingTop: 'var(--section-gap)', paddingBottom: 'var(--section-gap)' }}>
+      <div className="wrap">
+        <div style={{ textAlign: 'center', maxWidth: 640, margin: '0 auto 28px' }}>
+          <SectionLabel style={{ justifyContent: 'center' }}>服務項目與價格</SectionLabel>
+          <h2 style={{ fontSize: 'var(--fs-h2)', color: 'var(--ink-900)', margin: '14px 0 16px', lineHeight: 1.2 }}>
+從需求出發分類，報價公開透明
+          </h2>
+          <p style={{ fontSize: 'var(--fs-lg)', lineHeight: 1.7, color: 'var(--text-muted)' }}>
+            下面是常見範例，不是服務的上限。從金流串接、OBS 整合到數據報表都能做——真正要做什麼由你帶需求來，完全客製到你個人、或整個事務所（企業勢）的品牌。
+          </p>
+        </div>
+        {/* ownership promise — governs every build example below */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: 16, maxWidth: 720, margin: '0 auto 20px', padding: '16px 22px', background: 'var(--wasabi-50)', border: '1px solid var(--wasabi-200)', borderRadius: 'var(--radius-lg)' }}>
+          <span style={{ display: 'inline-flex', width: 40, height: 40, borderRadius: 'var(--radius-md)', background: 'var(--wasabi-500)', color: '#fff', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+            <Icon name="badge-check" size={22} />
+          </span>
+          <p style={{ margin: 0, fontSize: 15, lineHeight: 1.65, color: 'var(--text-body)', textAlign: 'left' }}>
+            <strong style={{ color: 'var(--text-strong)', fontWeight: 800 }}>交付的成品都是你的。</strong>原始碼、資料庫、網域全部交給你——沒有月費、沒有抽成、不綁在我或任何平台上。日後想自己改、或交給別人接手，都行。
+          </p>
+        </div>
+        {/* conditions banner */}
+        <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', justifyContent: 'center', marginBottom: 56 }}>
+          {[['shield-check', '所有製作類含 3 個月保固'], ['palette', '不含視覺設計，可協助安排設計師'], ['cloud', '託管免費方案，超額部分自付'], ['headset', '直接對接開發者本人，不踢皮球']].map(([ic, t]) => (
+            <span key={t} style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '8px 16px', borderRadius: 'var(--radius-pill)', background: 'var(--surface-card)', border: '1px solid var(--border-subtle)', fontSize: 13, color: 'var(--text-body)', boxShadow: 'var(--shadow-xs)' }}>
+              <span style={{ color: 'var(--color-primary)' }}><Icon name={ic} size={15} /></span>{t}
+            </span>
+          ))}
+        </div>
+        {/* categories */}
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 52 }}>
+          {cats.map((c) => (
+            <div key={c.key}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 20 }}>
+                <span style={{ display: 'inline-flex', width: 44, height: 44, borderRadius: 'var(--radius-md)', background: tintBg[c.tone], color: tintFg[c.tone], alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                  <Icon name={c.icon} size={22} />
+                </span>
+                <div style={{ display: 'flex', alignItems: 'baseline', gap: 12, flexWrap: 'wrap' }}>
+                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: 13, color: 'var(--text-faint)', fontWeight: 700 }}>{c.key}</span>
+                  <h3 style={{ fontSize: 'var(--fs-h3)', color: 'var(--ink-900)', fontWeight: 900 }}>{c.title}</h3>
+                  {c.sub ? <span style={{ fontSize: 13, color: 'var(--text-muted)' }}>{c.sub}</span> : null}
+                </div>
+                <div style={{ flex: 1, height: 1, background: 'var(--border-subtle)', minWidth: 20 }} />
+                <Tag tone={c.tone} size="sm">{c.items.length} 項</Tag>
+              </div>
+              <div className="svc-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(248px, 1fr))', gap: 16 }}>
+                {c.items.map((it) => (
+                  <PriceCard key={it.title} tone={c.tone} title={it.title} blurb={it.blurb} price={it.price} note={it.note} owned={c.key !== '07'} />
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+        {/* open-ended catch — cross-circle / long-tail needs */}
+        <div style={{ marginTop: 40, display: 'flex', alignItems: 'center', gap: 20, flexWrap: 'wrap', justifyContent: 'space-between', background: 'var(--surface-card)', border: '1px dashed var(--border-strong)', borderRadius: 'var(--radius-lg)', padding: '26px 30px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 16, flex: 1, minWidth: 280 }}>
+            <span style={{ display: 'inline-flex', width: 44, height: 44, borderRadius: 'var(--radius-md)', background: 'var(--wasabi-100)', color: 'var(--wasabi-600)', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+              <Icon name="sparkles" size={22} />
+            </span>
+            <div>
+              <h3 style={{ fontSize: 'var(--fs-h4)', color: 'var(--ink-900)', fontWeight: 700, marginBottom: 4 }}>這些都是範例——真正的規格由你帶來</h3>
+              <p style={{ fontSize: 14.5, lineHeight: 1.6, color: 'var(--text-body)', margin: 0 }}>
+                需求是你的，不是套餐：個人勢的完整企劃，或企業勢整箱藝人的品牌系統，都能從零客製。
+              </p>
+            </div>
+          </div>
+          <Button as="a" href="#contact" variant="primary" size="md" iconRight={<Icon name="arrow-right" size={17} />}>說說我的需求</Button>
+        </div>
+      </div>
+    </section>
+  );
+}
+Object.assign(window, { Services });

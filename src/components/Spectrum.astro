@@ -1,0 +1,150 @@
+---
+const modes = [
+  {
+    tone: "violet",
+    icon: "lightbulb",
+    kicker: "共創",
+    title: "許個願，我來評估",
+    body: "有些東西單獨做一套太貴，但如果很多人都需要，我可以把它做成服務。你說你想要什麼，我來評估，做得成的話你優先用。",
+    foot: "條件依個案討論",
+  },
+  {
+    tone: "frost",
+    icon: "compass",
+    kicker: "輕量協助",
+    title: "補上最後一段",
+    body: "已經有東西了，差最後一步。問題診斷、程式碼健檢、部署上線、舊專案接手維護，幫你把卡住的地方處理掉。",
+    foot: "技術顧問 · 健檢修復 · 部署代辦",
+  },
+  {
+    tone: "wasabi",
+    icon: "package-check",
+    kicker: "委託開發",
+    title: "從零幫你做到能用",
+    body: "你描述需求，我負責開發、上線到能用。原始碼和資料全部交給你，日後自己改或交給別人接手都行。",
+    foot: "含 3 個月保固 · 原始碼完整交付",
+  },
+];
+---
+
+<section id="how">
+  <div class="wrap">
+    <div class="spectrum-header">
+      <span class="ds-eyebrow">// 怎麼合作</span>
+      <h2>合作到什麼程度，你來決定</h2>
+      <p>不是每件事都得整包外包。<br />從指出方向、分工協作，到完整接手，依你目前的進度選擇。</p>
+    </div>
+    <div class="spectrum-grid">
+      {modes.map((m, i) => (
+        <div class={`spectrum-card spectrum-card-${m.tone}`}>
+          <div class="spectrum-card-top">
+            <span class={`icon-box icon-box-${m.tone}`}>
+              <i data-lucide={m.icon}></i>
+            </span>
+            <span class="spectrum-kicker">0{i + 1} · {m.kicker}</span>
+          </div>
+          <h3>{m.title}</h3>
+          <p class="spectrum-body">{m.body}</p>
+          <span class="spectrum-foot">{m.foot}</span>
+        </div>
+      ))}
+    </div>
+    <p class="spectrum-note">
+      不確定自己需要哪一種？<a href="#contact">聊聊就知道</a>，諮詢不收費。
+    </p>
+  </div>
+</section>
+
+<style>
+  .spectrum-header {
+    text-align: center;
+    max-width: 620px;
+    margin: 0 auto 48px;
+  }
+  .spectrum-header h2 {
+    font-size: var(--fs-h2);
+    color: var(--ink-900);
+    margin: 14px 0 16px;
+    line-height: 1.2;
+  }
+  .spectrum-header p {
+    font-size: var(--fs-lg);
+    line-height: 1.7;
+    color: var(--text-muted);
+  }
+  .spectrum-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    align-items: stretch;
+  }
+  .spectrum-card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    background: var(--surface-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    box-shadow: var(--shadow-sm);
+  }
+  .spectrum-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .icon-box {
+    display: inline-flex;
+    width: 46px;
+    height: 46px;
+    border-radius: var(--radius-md);
+    align-items: center;
+    justify-content: center;
+  }
+  .icon-box-frost { background: var(--frost-100); color: var(--frost-600); }
+  .icon-box-wasabi { background: var(--wasabi-100); color: var(--wasabi-600); }
+  .icon-box-ink { background: var(--ink-100); color: var(--ink-700); }
+  .icon-box-rose { background: #fbe4ec; color: #9e3358; }
+  .icon-box-heat { background: var(--heat-100); color: var(--heat-600); }
+  .icon-box-violet { background: #f0e9fb; color: #6b3fae; }
+  .icon-box-amber { background: #fbf0d6; color: #8a6312; }
+  .spectrum-kicker {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--text-faint);
+    font-weight: 700;
+  }
+  .spectrum-card h3 {
+    font-size: var(--fs-h4);
+    color: var(--text-strong);
+    font-weight: 700;
+    margin-top: 2px;
+  }
+  .spectrum-body {
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--text-body);
+    flex: 1;
+  }
+  .spectrum-foot {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    padding-top: 4px;
+    border-top: 1px solid var(--border-subtle);
+  }
+  .spectrum-note {
+    text-align: center;
+    margin-top: 28px;
+    font-size: 14px;
+    color: var(--text-faint);
+  }
+  .spectrum-note a {
+    color: var(--text-link);
+    font-weight: 700;
+  }
+  @media (max-width: 920px) {
+    .spectrum-grid { grid-template-columns: 1fr; }
+  }
+</style>

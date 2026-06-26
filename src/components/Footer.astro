@@ -1,0 +1,137 @@
+---
+const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+const navLinks = [
+  ["關於我", "#about"],
+  ["作品集", "#work"],
+  ["服務價格", "#services"],
+  ["常見問題", "#faq"],
+  ["聯絡方式", "#contact"],
+];
+const repos = [
+  ["GeoPingKak", "github.com/WasabiPingKak/GeoPingKak"],
+  ["VTaxon", "github.com/WasabiPingKak/VTaxon"],
+  ["VTMap", "github.com/WasabiPingKak/youtube-channel-info-fetcher"],
+];
+---
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <img src={`${base}logo-mark-frost.svg`} alt="" width="36" height="36" />
+        <span class="footer-logo-text">
+          <span class="footer-logo-zh">山葵冰角</span>
+          <span class="footer-logo-en">PINGKAK</span>
+        </span>
+      </div>
+      <p>VTuber × 後端工程師。幫你跨過技術這一關。</p>
+    </div>
+    <div>
+      <h4 class="footer-heading">導覽</h4>
+      <ul class="footer-links">
+        {navLinks.map(([label, href]) => (
+          <li><a href={href}>{label}</a></li>
+        ))}
+      </ul>
+    </div>
+    <div>
+      <h4 class="footer-heading">開源專案</h4>
+      <ul class="footer-links">
+        {repos.map(([name, url]) => (
+          <li>
+            <a href={`https://${url}`} target="_blank" rel="noreferrer" class="footer-repo"><i data-lucide="github"></i> {name}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© 2026 山葵冰角 PingKak</span>
+    <span class="footer-deploy">Deployed on GitHub Pages</span>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--ink-900);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding-top: 56px;
+    padding-bottom: 40px;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 40px;
+  }
+  .footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 16px;
+  }
+  .footer-logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.05;
+  }
+  .footer-logo-zh {
+    font-weight: 900;
+    font-size: 17px;
+    color: #fff;
+  }
+  .footer-logo-en {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: var(--frost-300);
+  }
+  .footer-brand p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--ink-400);
+    max-width: 280px;
+  }
+  .footer-heading {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--ink-400);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    font-weight: 700;
+  }
+  .footer-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .footer-links a {
+    font-size: 14px;
+    color: var(--text-on-dark);
+    text-decoration: none;
+  }
+  .footer-repo {
+    font-family: var(--font-mono);
+  }
+  .footer-bottom {
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--ink-400);
+  }
+  .footer-deploy {
+    font-family: var(--font-mono);
+  }
+  @media (max-width: 920px) {
+    .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+  }
+</style>

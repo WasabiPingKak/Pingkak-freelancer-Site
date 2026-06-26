@@ -1,0 +1,365 @@
+---
+import servicesData from "@/data/services.json";
+
+const tintBg: Record<string, string> = {
+  wasabi: "var(--wasabi-100)", frost: "var(--frost-100)", rose: "#fbe4ec",
+  heat: "var(--heat-100)", violet: "#f0e9fb", amber: "#fbf0d6", ink: "var(--ink-100)",
+};
+const tintFg: Record<string, string> = {
+  wasabi: "var(--wasabi-600)", frost: "var(--frost-600)", rose: "#9e3358",
+  heat: "var(--heat-600)", violet: "#6b3fae", amber: "#8a6312", ink: "var(--ink-700)",
+};
+const dotColor: Record<string, string> = {
+  wasabi: "var(--cat-know)", frost: "var(--cat-engage)", rose: "var(--cat-donate)",
+  heat: "var(--cat-sell)", violet: "var(--cat-event)", amber: "var(--cat-time)", ink: "var(--cat-support)",
+};
+
+const conditions = [
+  ["shield-check", "所有製作類含 3 個月保固"],
+  ["palette", "不含視覺設計，可協助安排設計師"],
+  ["cloud", "託管免費方案，超額部分自付"],
+  ["headset", "直接對接開發者本人，不踢皮球"],
+];
+---
+
+<section id="services">
+  <div class="wrap">
+    <div class="svc-header">
+      <span class="ds-eyebrow">// 服務項目與價格</span>
+      <h2>從需求出發分類，報價公開透明</h2>
+      <p>
+        下面的價格是參考範例，實際報價依需求複雜度調整。不限產業，從個人的小工具到團隊用的系統都能做。
+      </p>
+    </div>
+
+    <div class="svc-ownership">
+      <span class="svc-ownership-icon"><i data-lucide="badge-check"></i></span>
+      <p>
+        <strong>委託開發交付什麼？</strong><br />原始碼、資料庫、網域設定全部給你，沒有月費、沒有抽成。日後想自己改或交給別人接手都行。<br /><span class="svc-ownership-note">共創模式的產品由我負擔開發維運成本，上線後合作對象優先使用。</span>
+      </p>
+    </div>
+
+    <div class="svc-conditions">
+      {conditions.map(([icon, text]) => (
+        <span class="svc-condition">
+          <span class="svc-condition-icon"><i data-lucide={icon}></i></span>
+          {text}
+        </span>
+      ))}
+    </div>
+
+    <div class="svc-categories">
+      {servicesData.categories.map((cat) => (
+        <div class="svc-category">
+          <div class="svc-cat-header">
+            <span class="icon-box" style={`background:${tintBg[cat.color]};color:${tintFg[cat.color]}`}>
+              <i data-lucide={cat.icon}></i>
+            </span>
+            <div class="svc-cat-title-group">
+              <span class="svc-cat-number">{cat.number}</span>
+              <h3>{cat.title}</h3>
+              {cat.subtitle && <span class="svc-cat-sub">{cat.subtitle}</span>}
+            </div>
+            <div class="svc-cat-line"></div>
+            <span class={`tag tag-sm tag-${cat.color}`}>{cat.items.length} 項</span>
+          </div>
+          <div class="svc-grid">
+            {cat.items.map((item) => (
+              <div class="price-card" data-tone={cat.color} style={`--dot-color:${dotColor[cat.color]}`}>
+                <div class="price-card-title">
+                  <span class="price-dot"></span>
+                  <h4>{item.title}</h4>
+                </div>
+                <p class="price-card-blurb">{item.description}</p>
+                <div class="price-card-price">
+                  <span class="price-amount">{item.price}</span>
+                  <span class="price-unit">{item.unit}</span>
+                </div>
+                {item.tiers && (
+                  <div class="price-card-tiers">
+                    {item.tiers.map((tier: {price: string, label: string}) => (
+                      <div class="tier-row">
+                        <span class="tier-price">{tier.price}</span>
+                        <span class="tier-label">{tier.label}</span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+                {item.owned && (
+                  <div class="price-card-owned">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
+                    成品與資料都是你的
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div class="svc-catchall">
+      <div class="svc-catchall-content">
+        <span class="icon-box" style="background:var(--wasabi-100);color:var(--wasabi-600)">
+          <i data-lucide="sparkles"></i>
+        </span>
+        <div>
+          <h3>這些都是範例——真正的規格由你帶來</h3>
+          <p>需求是你的，不是套餐：不管是個人的小工具、創作者的品牌系統，還是團隊用的後台，都能從零客製。</p>
+        </div>
+      </div>
+      <a href="#contact" class="btn btn-primary btn-md">說說我的需求 <i data-lucide="arrow-right"></i></a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .svc-header {
+    text-align: center;
+    max-width: 640px;
+    margin: 0 auto 28px;
+  }
+  .svc-header h2 {
+    font-size: var(--fs-h2);
+    color: var(--ink-900);
+    margin: 14px 0 16px;
+    line-height: 1.2;
+  }
+  .svc-header p {
+    font-size: var(--fs-lg);
+    line-height: 1.7;
+    color: var(--text-muted);
+    text-wrap: balance;
+  }
+  .svc-ownership {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    max-width: 780px;
+    margin: 0 auto 20px;
+    padding: 16px 22px;
+    background: var(--wasabi-50);
+    border: 1px solid var(--wasabi-200);
+    border-radius: var(--radius-lg);
+  }
+  .svc-ownership-icon {
+    display: inline-flex;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-md);
+    background: var(--wasabi-500);
+    color: #fff;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .svc-ownership p {
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--text-body);
+    text-align: left;
+    text-wrap: pretty;
+  }
+  .svc-ownership strong {
+    color: var(--text-strong);
+    font-weight: 800;
+  }
+  .svc-ownership-note {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  .svc-conditions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 56px;
+  }
+  .svc-condition {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: var(--radius-pill);
+    background: var(--surface-card);
+    border: 1px solid var(--border-subtle);
+    font-size: 13px;
+    color: var(--text-body);
+    box-shadow: var(--shadow-xs);
+  }
+  .svc-condition-icon {
+    color: var(--color-primary);
+    display: inline-flex;
+  }
+  .svc-categories {
+    display: flex;
+    flex-direction: column;
+    gap: 52px;
+  }
+  .svc-cat-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .icon-box {
+    display: inline-flex;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-md);
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .svc-cat-title-group {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .svc-cat-number {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--text-faint);
+    font-weight: 700;
+  }
+  .svc-cat-title-group h3 {
+    font-size: var(--fs-h3);
+    color: var(--ink-900);
+    font-weight: 900;
+  }
+  .svc-cat-sub {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  .svc-cat-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border-subtle);
+    min-width: 20px;
+  }
+  .svc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(248px, 1fr));
+    gap: 16px;
+  }
+  .price-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px 22px;
+    background: var(--surface-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-xs);
+    transition: border-color var(--dur-base) var(--ease-out),
+      box-shadow var(--dur-base) var(--ease-out);
+  }
+  .price-card:hover {
+    border-color: var(--dot-color);
+    box-shadow: var(--shadow-md);
+  }
+  .price-card-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .price-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    background: var(--dot-color);
+    flex-shrink: 0;
+  }
+  .price-card-title h4 {
+    font-size: var(--fs-h4);
+    color: var(--text-strong);
+    font-weight: 700;
+  }
+  .price-card-blurb {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text-body);
+  }
+  .price-card-price {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    margin-top: auto;
+    padding-top: 4px;
+  }
+  .price-amount {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: -0.01em;
+    color: var(--text-strong);
+  }
+  .price-unit {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+  .price-card-tiers {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding-top: 4px;
+    border-top: 1px dashed var(--border-subtle);
+  }
+  .tier-row {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 11.5px;
+    line-height: 1.5;
+  }
+  .tier-price {
+    font-family: var(--font-mono);
+    font-weight: 600;
+    color: var(--text-muted);
+    flex-shrink: 0;
+    min-width: 56px;
+  }
+  .tier-label {
+    color: var(--text-body);
+  }
+  .price-card-owned {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--wasabi-600);
+  }
+  .svc-catchall {
+    margin-top: 40px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    background: var(--surface-card);
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius-lg);
+    padding: 26px 30px;
+  }
+  .svc-catchall-content {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex: 1;
+    min-width: 280px;
+  }
+  .svc-catchall h3 {
+    font-size: var(--fs-h4);
+    color: var(--ink-900);
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .svc-catchall p {
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: var(--text-body);
+  }
+</style>

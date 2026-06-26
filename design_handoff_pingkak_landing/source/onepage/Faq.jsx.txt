@@ -1,0 +1,32 @@
+// Faq — common questions as accordion rows.
+function Faq() {
+  const { SectionLabel, FAQItem } = window.FreelanceLandingPageDesignSystem_482ccc;
+  const items = [
+    { q: '我完全不懂技術，可以找你嗎？', a: '可以。你只需要告訴我「你想做什麼」，技術的部分我來處理。我自己就是創作者，不會用你聽不懂的術語跟你溝通。', open: true },
+    { q: '不含視覺設計是什麼意思？', a: '我負責「功能做出來、網站跑起來」，但配色、排版、插圖這些美術的部分不是我的專長。你可以自己準備設計稿，或者我幫你找設計師合作，設計費用另外算。' },
+    { q: '3 個月保固包含什麼？', a: '交付後 3 個月內，如果網站有 bug（功能跟當初約定的不一樣），我免費修。但如果是「我想加新功能」或「我想改成另一個樣子」，那算新的案子。' },
+    { q: '網站做好之後的維護費用呢？', a: '網站會部署在免費的雲端方案上，大部分情況不會有額外費用。如果你的流量大到超出免費額度，超出的部分由你自付（我會事先跟你說）。保固結束後如果需要修改或維護，按次計費。' },
+    { q: '價格為什麼是一個範圍？', a: '因為同一類需求的複雜度差很多。比如「抽獎工具」，最簡單的轉盤可能 1,000 元，但如果要記錄結果、防重複、跟 OBS 連動，就會往上走。聊過需求之後我會給你明確報價。' },
+  ];
+  return (
+    <section id="faq" style={{ paddingTop: 'var(--section-gap)', paddingBottom: 'var(--section-gap)', background: 'var(--surface-card)', borderTop: '1px solid var(--border-subtle)' }}>
+      <div className="wrap faq-grid" style={{ display: 'grid', gridTemplateColumns: '0.7fr 1.3fr', gap: 56, alignItems: 'start' }}>
+        <div style={{ position: 'sticky', top: 100 }}>
+          <SectionLabel>常見問題</SectionLabel>
+          <h2 style={{ fontSize: 'var(--fs-h2)', color: 'var(--ink-900)', margin: '14px 0 16px', lineHeight: 1.2 }}>
+            先把<br/>顧慮講清楚
+          </h2>
+          <p style={{ fontSize: 'var(--fs-base)', lineHeight: 1.7, color: 'var(--text-muted)' }}>
+            還有其他問題？直接<a href="#contact" style={{ color: 'var(--text-link)', fontWeight: 700 }}>聊聊</a>，我會老實回答。
+          </p>
+        </div>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+          {items.map((it, i) => (
+            <FAQItem key={i} question={it.q} defaultOpen={it.open}>{it.a}</FAQItem>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+Object.assign(window, { Faq });

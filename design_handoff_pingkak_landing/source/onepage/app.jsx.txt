@@ -1,0 +1,40 @@
+// app — composes the one-page site and wires Lucide icon rendering.
+function App() {
+  // redraw lucide icons after each render (sections mount async)
+  React.useEffect(() => {
+    const draw = () => window.lucide && window.lucide.createIcons({ attrs: { 'stroke-width': 2 } });
+    draw();
+    const t = setTimeout(draw, 60);
+    return () => clearTimeout(t);
+  });
+  return (
+    <React.Fragment>
+      <Nav />
+      <main>
+        <Hero />
+        <Spectrum />
+        <Services />
+        <About />
+        <Portfolio />
+        <Faq />
+        <Contact />
+      </main>
+      <Footer />
+    </React.Fragment>
+  );
+}
+
+const styleTag = document.createElement('style');
+styleTag.textContent = `
+  @keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+  @media (prefers-reduced-motion: reduce) { [style*="floaty"] { animation: none !important; } }
+  @media (max-width: 920px) {
+    .hero-grid { grid-template-columns: 1fr !important; gap: 32px !important; }
+    .hero-visual { height: 300px !important; order: -1; }
+    .about-grid, .faq-grid, .contact-grid, .footer-grid { grid-template-columns: 1fr !important; gap: 32px !important; }
+    .port-grid, .how-grid { grid-template-columns: 1fr !important; }
+  }
+`;
+document.head.appendChild(styleTag);
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);

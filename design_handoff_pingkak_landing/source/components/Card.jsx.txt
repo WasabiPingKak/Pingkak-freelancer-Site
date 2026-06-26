@@ -1,0 +1,47 @@
+import React from 'react';
+
+/**
+ * Card — frosted surface container. The base building block for content.
+ */
+export function Card({
+  elevation = 'sm',
+  pad = 'md',
+  tone = 'card',
+  hover = false,
+  accent = null,
+  style = {},
+  children,
+  ...rest
+}) {
+  const shadows = { none: 'none', xs: 'var(--shadow-xs)', sm: 'var(--shadow-sm)', md: 'var(--shadow-md)', lg: 'var(--shadow-lg)' };
+  const pads = { none: '0', sm: '18px', md: '26px', lg: '34px' };
+  const tones = {
+    card:   { background: 'var(--surface-card)', border: '1px solid var(--border-subtle)' },
+    sunken: { background: 'var(--surface-sunken)', border: '1px solid var(--border-subtle)' },
+    frost:  { background: 'var(--frost-50)', border: '1px solid var(--frost-200)' },
+    ink:    { background: 'var(--surface-ink)', border: '1px solid rgba(255,255,255,0.08)' },
+  };
+  const t = tones[tone] || tones.card;
+  return (
+    <div
+      style={{
+        position: 'relative',
+        borderRadius: 'var(--radius-lg)',
+        boxShadow: shadows[elevation] ?? shadows.sm,
+        padding: pads[pad] ?? pads.md,
+        overflow: 'hidden',
+        transition: 'transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out)',
+        ...t,
+        ...style,
+      }}
+      onMouseEnter={hover ? (e) => { e.currentTarget.style.transform = 'translateY(-4px)'; e.currentTarget.style.boxShadow = 'var(--shadow-lg)'; } : undefined}
+      onMouseLeave={hover ? (e) => { e.currentTarget.style.transform = 'none'; e.currentTarget.style.boxShadow = shadows[elevation] ?? shadows.sm; } : undefined}
+      {...rest}
+    >
+      {accent ? (
+        <span style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '3px', background: accent }} />
+      ) : null}
+      {children}
+    </div>
+  );
+}

@@ -1,0 +1,223 @@
+---
+const projects = [
+  {
+    name: "GeoPingKak",
+    english: "GEO_RESOURCE_SITE",
+    tone: "wasabi",
+    tagline: "GeoGuessr 中文資源站",
+    description: "每日自動更新的遊戲資源站，用 SEO 策略讓 Google 搜得到，不到一年突破萬人。",
+    stats: [
+      { value: "#1", label: "Google 自然流量" },
+      { value: "1 萬+", label: "使用者，持續成長中" },
+    ],
+    site: "geopingkak.web.app",
+    repo: "github.com/WasabiPingKak/GeoPingKak",
+  },
+  {
+    name: "VTaxon",
+    english: "VTUBER_TAXONOMY",
+    tone: "frost",
+    tagline: "VTuber 物種圖鑑",
+    description: "將 VTuber 角色形象對應到生物分類學體系，上線首月在社群大量轉發。支援 YouTube / Twitch 雙平台登入。",
+    stats: [
+      { value: "400+", label: "位創作者收錄" },
+      { value: "雙平台", label: "YouTube / Twitch" },
+    ],
+    site: "vtaxon.com",
+    repo: "github.com/WasabiPingKak/VTaxon",
+  },
+  {
+    name: "VTMap",
+    english: "CHANNEL_ANALYTICS",
+    tone: "heat",
+    tagline: "頻道分析與導流工具",
+    description: "面向 VTuber 的頻道數據分析工具，補足 YouTube 缺乏的直播監控功能。",
+    stats: [
+      { value: "200+", label: "位頻道主授權" },
+      { value: "即時", label: "直播監控數據" },
+    ],
+    site: "www.vtubertrailmap.com",
+    repo: "github.com/WasabiPingKak/youtube-channel-info-fetcher",
+  },
+];
+
+const accentMap: Record<string, string> = {
+  wasabi: "var(--wasabi-500)",
+  frost: "var(--frost-400)",
+  heat: "var(--heat-500)",
+};
+---
+
+<section id="work" class="portfolio">
+  <div class="wrap">
+    <div class="portfolio-header">
+      <span class="ds-eyebrow">// 作品集</span>
+      <h2>不是概念稿，是真的在跑的產品</h2>
+      <p>三個從需求發現到上線維運都我自己包辦的工具，全部開源。</p>
+    </div>
+    <div class="portfolio-grid">
+      {projects.map((p) => (
+        <article class={`project-card project-card-${p.tone}`} style={`--accent: ${accentMap[p.tone]}`}>
+          <div class="project-card-inner">
+            <div class="project-meta">
+              <span class="project-english">{p.english}</span>
+              <h3>{p.name}</h3>
+              <span class={`tag tag-sm tag-${p.tone}`}>{p.tagline}</span>
+            </div>
+            <p class="project-desc">{p.description}</p>
+            <div class="project-stats">
+              {p.stats.map((s) => (
+                <div class="stat-pill">
+                  <span class={`stat-value ${p.tone}`}>{s.value}</span>
+                  <span class="stat-label">{s.label}</span>
+                </div>
+              ))}
+            </div>
+            <div class="project-links">
+              {p.site && (
+                <a href={`https://${p.site}`} target="_blank" rel="noreferrer" class="project-site-link">↗ {p.site}</a>
+              )}
+              {p.repo && (
+                <a href={`https://${p.repo}`} target="_blank" rel="noreferrer" class="project-repo"><i data-lucide="github"></i> {p.repo.replace("github.com/", "")}</a>
+              )}
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .portfolio {
+    background: var(--surface-card);
+    border-top: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .portfolio-header {
+    text-align: center;
+    max-width: 620px;
+    margin: 0 auto 48px;
+  }
+  .portfolio-header h2 {
+    font-size: var(--fs-h2);
+    color: var(--ink-900);
+    margin: 14px 0 16px;
+    line-height: 1.2;
+  }
+  .portfolio-header p {
+    font-size: var(--fs-lg);
+    line-height: 1.7;
+    color: var(--text-muted);
+  }
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+  .project-card {
+    position: relative;
+    background: var(--surface-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+    transition: transform var(--dur-base) var(--ease-out),
+      box-shadow var(--dur-base) var(--ease-out);
+  }
+  .project-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--accent);
+  }
+  .project-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+    cursor: pointer;
+  }
+  .project-card-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 34px;
+  }
+  .project-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .project-english {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--text-faint);
+  }
+  .project-meta h3 {
+    font-size: var(--fs-h3);
+    color: var(--text-strong);
+  }
+  .project-desc {
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--text-body);
+    flex: 1;
+  }
+  .project-stats {
+    display: flex;
+    gap: 28px;
+    padding-top: 6px;
+    border-top: 1px solid var(--border-subtle);
+  }
+  .stat-pill {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .stat-value {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--wasabi-600);
+  }
+  .stat-value.frost { color: var(--frost-600); }
+  .stat-value.heat { color: var(--heat-600); }
+  .stat-label {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+  .project-links {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    font-family: var(--font-mono);
+  }
+  .project-links a {
+    color: var(--text-link);
+    text-decoration: none;
+  }
+  .project-site-link {
+    position: static;
+  }
+  .project-site-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  .project-repo {
+    position: relative;
+    z-index: 1;
+    color: var(--text-muted) !important;
+  }
+  @media (max-width: 920px) {
+    .portfolio-grid { grid-template-columns: 1fr; }
+  }
+</style>

@@ -1,0 +1,54 @@
+import React from 'react';
+
+/**
+ * PriceCard — one service line item in the 價目表.
+ * Title, what's-included blurb, and a price range.
+ */
+export function PriceCard({
+  title,
+  blurb,
+  price,
+  unit = '元',
+  note = null,
+  owned = false,
+  tone = 'wasabi',
+  style = {},
+  ...rest
+}) {
+  const dot = {
+    wasabi: 'var(--cat-know)', frost: 'var(--cat-engage)', rose: 'var(--cat-donate)', heat: 'var(--cat-sell)',
+    violet: 'var(--cat-event)', amber: 'var(--cat-time)', ink: 'var(--cat-support)',
+  };
+  return (
+    <div
+      style={{
+        display: 'flex', flexDirection: 'column', gap: '10px',
+        padding: '20px 22px', background: 'var(--surface-card)',
+        border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-md)',
+        boxShadow: 'var(--shadow-xs)',
+        transition: 'border-color var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out)',
+        ...style,
+      }}
+      onMouseEnter={(e) => { e.currentTarget.style.borderColor = dot[tone] || dot.wasabi; e.currentTarget.style.boxShadow = 'var(--shadow-md)'; }}
+      onMouseLeave={(e) => { e.currentTarget.style.borderColor = 'var(--border-subtle)'; e.currentTarget.style.boxShadow = 'var(--shadow-xs)'; }}
+      {...rest}
+    >
+      <div style={{ display: 'flex', alignItems: 'center', gap: '9px' }}>
+        <span style={{ width: '8px', height: '8px', borderRadius: '2px', background: dot[tone] || dot.wasabi, flexShrink: 0 }} />
+        <h4 style={{ fontSize: 'var(--fs-h4)', color: 'var(--text-strong)', fontWeight: 700, margin: 0 }}>{title}</h4>
+      </div>
+      {blurb ? <p style={{ fontSize: '14px', lineHeight: 1.6, color: 'var(--text-body)', margin: 0 }}>{blurb}</p> : null}
+      <div style={{ display: 'flex', alignItems: 'baseline', gap: '6px', marginTop: 'auto', paddingTop: '4px' }}>
+        <span style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: '22px', letterSpacing: '-0.01em', color: 'var(--text-strong)' }}>{price}</span>
+        <span style={{ fontSize: '13px', color: 'var(--text-muted)', fontWeight: 500 }}>{unit}</span>
+        {note ? <span style={{ marginLeft: '4px', fontSize: '12px', color: 'var(--text-faint)' }}>{note}</span> : null}
+      </div>
+      {owned ? (
+        <div style={{ display: 'flex', alignItems: 'center', gap: '5px', fontSize: '11.5px', fontWeight: 600, color: 'var(--wasabi-600)' }}>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
+          成品與資料都是你的
+        </div>
+      ) : null}
+    </div>
+  );
+}

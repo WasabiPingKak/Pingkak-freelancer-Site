@@ -1,0 +1,243 @@
+---
+const channels = [
+  { icon: "mail", label: "Email", value: "wasabi.pingkak@gmail.com" },
+  { icon: "message-circle", label: "Discord", value: "wasabi_pingkak" },
+  { icon: "twitter", label: "X (Twitter)", value: "@wasabi_pingkak", href: "https://x.com/wasabi_pingkak" },
+  { icon: "github", label: "GitHub", value: "WasabiPingKak", href: "https://github.com/WasabiPingKak" },
+];
+---
+
+<section id="contact" class="contact">
+  <div class="contact-wash"></div>
+  <div class="wrap contact-grid">
+    <div class="contact-info">
+      <span class="ds-eyebrow" style="color: var(--frost-300)">// 聯絡方式</span>
+      <h2>說說你的需求，<br />我們聊聊怎麼做</h2>
+      <p>
+        不管是還沒動工的想法，還是做到一半卡住的東西，描述你的狀況，我會回你可行的做法和大概的費用。
+      </p>
+      <div class="contact-channels">
+        {channels.map((ch) => (
+          <div class="contact-channel">
+            <span class="contact-channel-icon"><i data-lucide={ch.icon}></i></span>
+            <div>
+              <span class="contact-channel-label">{ch.label}</span>
+              {ch.href ? (
+                <a href={ch.href} target="_blank" rel="noreferrer" class="contact-channel-link">{ch.value}</a>
+              ) : (
+                <span class="contact-channel-value">{ch.value}</span>
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+    <div class="contact-form-card" id="contact-form-card">
+      <form class="contact-form" id="contact-form">
+        <label class="form-field">
+          <span class="form-label">你的名字 / 暱稱</span>
+          <input type="text" name="name" placeholder="例如：山葵冰角" required />
+        </label>
+        <label class="form-field">
+          <span class="form-label">Email 或 Discord</span>
+          <input type="text" name="contact" placeholder="方便我回覆你的方式" required />
+        </label>
+        <label class="form-field">
+          <span class="form-label">你的需求 / 卡在哪？</span>
+          <textarea name="message" rows="4" placeholder="例如：用 AI 做了一半的網站，部署的時候卡住了…"></textarea>
+        </label>
+        <button type="submit" class="btn btn-primary btn-lg btn-full">
+          送出，免費諮詢 <i data-lucide="send"></i>
+        </button>
+        <p class="form-disclaimer">聊聊不收費，也不保證一定接案，先確認彼此適不適合。</p>
+      </form>
+      <div class="contact-success" id="contact-success" hidden>
+        <span class="success-icon"><i data-lucide="check"></i></span>
+        <h3>收到了，謝謝你！</h3>
+        <p>我會盡快回覆你。</p>
+        <button class="btn btn-outline btn-sm" id="contact-reset">再填一次</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact {
+    background: var(--surface-ink);
+    position: relative;
+    overflow: hidden;
+  }
+  .contact-wash {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(80% 60% at 90% 0%, rgba(56, 182, 194, 0.16), transparent 60%),
+      radial-gradient(70% 60% at 0% 100%, rgba(111, 154, 42, 0.18), transparent 60%);
+    pointer-events: none;
+  }
+  .contact-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 56px;
+    align-items: center;
+  }
+  .contact-info h2 {
+    font-size: var(--fs-h1);
+    color: #fff;
+    margin: 16px 0 20px;
+    line-height: 1.15;
+  }
+  .contact-info > p {
+    font-size: var(--fs-lg);
+    line-height: 1.8;
+    color: var(--text-on-dark);
+    max-width: 420px;
+    margin-bottom: 30px;
+  }
+  .contact-channels {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .contact-channel {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+  }
+  .contact-channel-icon {
+    display: inline-flex;
+    width: 38px;
+    height: 38px;
+    border-radius: var(--radius-sm);
+    background: rgba(255, 255, 255, 0.07);
+    color: var(--frost-300);
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .contact-channel div {
+    display: flex;
+    flex-direction: column;
+  }
+  .contact-channel-label {
+    font-size: 12px;
+    color: var(--ink-400);
+    font-family: var(--font-mono);
+  }
+  .contact-channel-value {
+    font-size: 15px;
+    color: #fff;
+    font-weight: 500;
+  }
+  .contact-channel-link {
+    font-size: 15px;
+    color: var(--frost-300);
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .contact-channel-link:hover {
+    text-decoration: underline;
+  }
+  .contact-form-card {
+    background: var(--surface-card);
+    border-radius: var(--radius-lg);
+    padding: 32px;
+    box-shadow: var(--shadow-lg);
+  }
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .form-label {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-strong);
+  }
+  .form-field input,
+  .form-field textarea {
+    width: 100%;
+    background: var(--surface-card);
+    border: 1.5px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    font-family: var(--font-sans);
+    font-size: 15px;
+    color: var(--text-strong);
+    outline: none;
+    transition: border-color var(--dur-fast) var(--ease-out),
+      box-shadow var(--dur-fast) var(--ease-out);
+  }
+  .form-field textarea {
+    resize: vertical;
+    line-height: 1.6;
+  }
+  .form-field input:focus,
+  .form-field textarea:focus {
+    border-color: var(--border-focus);
+    box-shadow: var(--ring);
+  }
+  .form-disclaimer {
+    font-size: 12px;
+    color: var(--text-faint);
+    text-align: center;
+  }
+  .contact-success {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    min-height: 320px;
+    text-align: center;
+  }
+  .success-icon {
+    display: inline-flex;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: var(--wasabi-100);
+    color: var(--wasabi-600);
+    align-items: center;
+    justify-content: center;
+  }
+  .contact-success h3 {
+    font-size: var(--fs-h3);
+    color: var(--ink-900);
+  }
+  .contact-success p {
+    font-size: 15px;
+    color: var(--text-muted);
+    max-width: 280px;
+  }
+  @media (max-width: 920px) {
+    .contact-grid { grid-template-columns: 1fr; gap: 32px; }
+  }
+</style>
+
+<script>
+  const form = document.getElementById("contact-form") as HTMLFormElement | null;
+  const success = document.getElementById("contact-success");
+  const reset = document.getElementById("contact-reset");
+
+  form?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    form.hidden = true;
+    if (success) success.hidden = false;
+  });
+
+  reset?.addEventListener("click", () => {
+    if (success) success.hidden = true;
+    if (form) {
+      form.hidden = false;
+      form.reset();
+    }
+  });
+</script>

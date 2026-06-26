@@ -1,0 +1,148 @@
+---
+const links = [
+  ["怎麼合作", "#how"],
+  ["服務價格", "#services"],
+  ["作品集", "#work"],
+  ["常見問題", "#faq"],
+];
+const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+---
+
+<header class="nav" id="site-nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="nav-brand">
+      <img src={`${base}logo-mark.svg`} alt="" width="34" height="34" />
+      <span class="nav-brand-text">
+        <span class="nav-brand-zh">山葵冰角</span>
+        <span class="nav-brand-en">PINGKAK</span>
+      </span>
+    </a>
+    <nav class="nav-right">
+      <button class="nav-toggle" aria-label="選單" aria-expanded="false">
+        <i data-lucide="menu"></i>
+      </button>
+      <div class="nav-links">
+        {links.map(([label, href]) => (
+          <a href={href} class="nav-link">{label}</a>
+        ))}
+      </div>
+      <a href="#contact" class="btn btn-primary btn-sm">免費諮詢</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: transparent;
+    border-bottom: 1px solid transparent;
+    transition: background var(--dur-base) var(--ease-out),
+      border-color var(--dur-base) var(--ease-out);
+  }
+  .nav.scrolled {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border-bottom-color: var(--border-subtle);
+  }
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 72px;
+  }
+  .nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    text-decoration: none;
+  }
+  .nav-brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.05;
+  }
+  .nav-brand-zh {
+    font-weight: 900;
+    font-size: 17px;
+    color: var(--ink-900);
+    letter-spacing: -0.01em;
+  }
+  .nav-brand-en {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: var(--color-primary);
+  }
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+  }
+  .nav-links {
+    display: flex;
+    gap: 26px;
+  }
+  .nav-link {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-body);
+    text-decoration: none;
+    transition: color var(--dur-fast) var(--ease-out);
+  }
+  .nav-link:hover {
+    color: var(--color-primary);
+  }
+  .nav-toggle {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--text-body);
+    padding: 4px;
+  }
+  @media (max-width: 768px) {
+    .nav-toggle {
+      display: flex;
+    }
+    .nav-links {
+      display: none;
+      position: absolute;
+      top: 72px;
+      left: 0;
+      right: 0;
+      flex-direction: column;
+      background: var(--glass-bg);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 16px var(--container-pad);
+      gap: 16px;
+    }
+    .nav-links.open {
+      display: flex;
+    }
+  }
+</style>
+
+<script>
+  const nav = document.getElementById("site-nav");
+  const toggle = nav?.querySelector(".nav-toggle");
+  const links = nav?.querySelector(".nav-links");
+
+  window.addEventListener("scroll", () => {
+    nav?.classList.toggle("scrolled", window.scrollY > 20);
+  });
+
+  toggle?.addEventListener("click", () => {
+    const open = links?.classList.toggle("open");
+    toggle.setAttribute("aria-expanded", String(!!open));
+  });
+
+  links?.querySelectorAll("a").forEach((a) => {
+    a.addEventListener("click", () => links.classList.remove("open"));
+  });
+</script>

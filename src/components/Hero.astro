@@ -1,0 +1,241 @@
+---
+const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+const floats = [
+  { tone: "wasabi", label: "個人品牌頁", top: "8%", left: "4%" },
+  { tone: "frost", label: "粉絲投稿系統", top: "24%", right: "-2%" },
+  { tone: "heat", label: "資料儀表板", bottom: "20%", left: "-4%" },
+  { tone: "violet", label: "活動報名抽選", bottom: "6%", right: "8%" },
+  { tone: "ink", label: "雲端部署代辦", top: "52%", right: "14%" },
+];
+---
+
+<section id="top" class="hero">
+  <div class="hero-wash"></div>
+  <div class="wrap hero-grid">
+    <div class="hero-content">
+      <div class="hero-pill">
+        <span class="hero-pill-dot"></span>
+        <span class="hero-pill-text">VTuber × 後端工程師</span>
+      </div>
+      <h1 class="hero-title">
+        卡在<span class="hero-highlight"><span class="hero-highlight-text">技術</span><span class="hero-highlight-bar"></span></span><br />這一關？
+      </h1>
+      <p class="hero-body">
+        想法已經有了，就差技術這一步？<br /><strong>我幫你跨過去。</strong>
+      </p>
+      <p class="hero-sub">從問一個問題開始，到整個案子交給我，看你需要多少幫忙。</p>
+      <div class="hero-ctas">
+        <a href="#contact" class="btn btn-primary btn-lg">免費聊聊你的需求 <i data-lucide="arrow-right"></i></a>
+        <a href="#services" class="btn btn-outline btn-lg">看服務與報價</a>
+      </div>
+      <p class="hero-note">諮詢不收費，確認需求後才報價。</p>
+      <div class="hero-stats">
+        <div class="stat-pill">
+          <span class="stat-value">免費</span>
+          <span class="stat-label">諮詢不收費</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-pill">
+          <span class="stat-value frost">1 對 1</span>
+          <span class="stat-label">直接跟工程師聊</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-pill">
+          <span class="stat-value heat">3 個月</span>
+          <span class="stat-label">開發保固</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-glow"></div>
+      <img src={`${base}logo-mark.svg`} alt="山葵冰角 logo" class="hero-logo" width="220" height="220" />
+      {floats.map((f, i) => (
+        <div
+          class={`hero-float hero-float-${f.tone}`}
+          style={`top:${f.top ?? "auto"};left:${f.left ?? "auto"};right:${f.right ?? "auto"};bottom:${f.bottom ?? "auto"};animation-delay:${i * 0.6}s`}
+        >
+          <span class={`tag tag-${f.tone}`}><span class="tag-dot"></span>{f.label}</span>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding-top: 40px;
+    padding-bottom: var(--section-gap);
+  }
+  .hero-wash {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(120% 80% at 85% -10%, var(--frost-100), transparent 55%),
+      radial-gradient(90% 70% at 5% 0%, var(--wasabi-50), transparent 50%);
+    pointer-events: none;
+  }
+  .hero-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 56px;
+    align-items: center;
+    padding-top: 48px;
+  }
+  .hero-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: var(--radius-pill);
+    background: var(--surface-card);
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-xs);
+    margin-bottom: 26px;
+  }
+  .hero-pill-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--color-primary);
+  }
+  .hero-pill-text {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    color: var(--text-body);
+  }
+  .hero-title {
+    font-size: var(--fs-display);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    color: var(--ink-900);
+    margin-bottom: 22px;
+  }
+  .hero-highlight {
+    position: relative;
+    white-space: nowrap;
+  }
+  .hero-highlight-text {
+    position: relative;
+    z-index: 1;
+  }
+  .hero-highlight-bar {
+    position: absolute;
+    left: -2%;
+    right: -2%;
+    bottom: 8%;
+    height: 38%;
+    background: var(--wasabi-200);
+    border-radius: 4px;
+    z-index: 0;
+  }
+  .hero-body {
+    font-size: var(--fs-lg);
+    line-height: 1.75;
+    color: var(--text-body);
+    max-width: 482px;
+    margin-bottom: 14px;
+  }
+  .hero-body strong {
+    color: var(--text-strong);
+    font-weight: 700;
+  }
+  .hero-sub {
+    font-size: var(--fs-base);
+    line-height: 1.7;
+    color: var(--text-muted);
+    max-width: 462px;
+    margin-bottom: 34px;
+  }
+  .hero-ctas {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .hero-note {
+    font-size: 13px;
+    color: var(--text-faint);
+    margin-bottom: 40px;
+  }
+  .hero-stats {
+    display: flex;
+    gap: 40px;
+    align-items: stretch;
+  }
+  .stat-pill {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .stat-value {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--wasabi-600);
+  }
+  .stat-value.frost { color: var(--frost-600); }
+  .stat-value.heat { color: var(--heat-600); }
+  .stat-label {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+  .stat-divider {
+    width: 1px;
+    background: var(--border-subtle);
+  }
+  .hero-visual {
+    position: relative;
+    height: 440px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .hero-glow {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--frost-100), transparent 68%);
+    filter: blur(6px);
+  }
+  .hero-logo {
+    position: relative;
+    filter: drop-shadow(0 24px 40px rgba(34, 45, 38, 0.18));
+  }
+  .hero-float {
+    position: absolute;
+    animation: floaty 6s ease-in-out infinite;
+  }
+  .hero-float :global(.tag) {
+    box-shadow: var(--shadow-md);
+  }
+  @keyframes floaty {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-9px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-float { animation: none; }
+  }
+  @media (max-width: 920px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+    .hero-visual {
+      height: 300px;
+      order: -1;
+    }
+    .hero-stats {
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+  }
+</style>

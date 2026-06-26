@@ -1,0 +1,72 @@
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  line-height: 1;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  white-space: nowrap;
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: transform var(--dur-fast) var(--ease-out),
+    filter var(--dur-fast) var(--ease-out),
+    background var(--dur-fast) var(--ease-out);
+}
+.btn:hover { filter: brightness(1.06); }
+.btn:active { transform: translateY(1px) scale(0.985); }
+
+.btn-sm { padding: 8px 16px; font-size: 14px; border-radius: var(--radius-sm); }
+.btn-md { padding: 12px 22px; font-size: 15px; }
+.btn-lg { padding: 16px 30px; font-size: 17px; }
+
+.btn-primary {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  box-shadow: var(--shadow-wasabi);
+}
+.btn-outline {
+  background: var(--surface-card);
+  color: var(--text-strong);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-xs);
+}
+.btn-full { width: 100%; }
+
+/* Tags */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 1.2;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+.tag-sm { padding: 3px 9px; font-size: 11px; }
+.tag-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.tag-wasabi { background: var(--wasabi-100); color: var(--wasabi-700); }
+.tag-wasabi .tag-dot { background: var(--wasabi-500); }
+.tag-frost { background: var(--frost-100); color: var(--frost-700); }
+.tag-frost .tag-dot { background: var(--frost-500); }
+.tag-heat { background: var(--heat-100); color: var(--heat-600); }
+.tag-heat .tag-dot { background: var(--heat-500); }
+.tag-violet { background: #f0e9fb; color: #6b3fae; }
+.tag-violet .tag-dot { background: var(--cat-event); }
+.tag-ink { background: var(--ink-100); color: var(--ink-700); }
+.tag-ink .tag-dot { background: var(--ink-500); }
+.tag-rose { background: #fbe4ec; color: #9e3358; }
+.tag-rose .tag-dot { background: var(--cat-donate); }
+.tag-amber { background: #fbf0d6; color: #8a6312; }
+.tag-amber .tag-dot { background: var(--cat-time); }

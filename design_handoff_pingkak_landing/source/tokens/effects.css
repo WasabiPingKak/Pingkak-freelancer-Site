@@ -1,0 +1,36 @@
+/* ============================================================
+   EFFECTS — radius, shadow, motion — 山葵冰角 PingKak
+   Shadows are cool-tinted (green-slate), never neutral gray.
+   Crisp, frosted feel: soft ambient + a tight contact edge.
+   ============================================================ */
+:root {
+  /* ---- radius (crisp, not pill-everything) ---- */
+  --radius-xs:   6px;
+  --radius-sm:   10px;
+  --radius-md:   14px;
+  --radius-lg:   20px;
+  --radius-xl:   28px;
+  --radius-pill: 999px;
+
+  /* ---- shadow (cool green-slate tint) ---- */
+  --shadow-xs:   0 1px 2px rgba(34, 45, 38, 0.06);
+  --shadow-sm:   0 2px 6px rgba(34, 45, 38, 0.07), 0 1px 2px rgba(34, 45, 38, 0.05);
+  --shadow-md:   0 6px 20px rgba(34, 45, 38, 0.09), 0 2px 6px rgba(34, 45, 38, 0.05);
+  --shadow-lg:   0 16px 40px rgba(34, 45, 38, 0.12), 0 4px 12px rgba(34, 45, 38, 0.06);
+  --shadow-frost: 0 8px 30px rgba(56, 182, 194, 0.16);  /* icy glow for accents */
+  --shadow-wasabi: 0 8px 24px rgba(111, 154, 42, 0.28); /* primary button lift */
+
+  /* ---- focus ring ---- */
+  --ring: 0 0 0 3px rgba(139, 183, 63, 0.4); /* @kind shadow */
+
+  /* ---- motion ---- */
+  --ease-out:   cubic-bezier(0.22, 1, 0.36, 1); /* @kind other */
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1); /* @kind other */
+  --dur-fast:  140ms; /* @kind other */
+  --dur-base:  220ms; /* @kind other */
+  --dur-slow:  380ms; /* @kind other */
+
+  /* ---- frosted glass ---- */
+  --glass-bg:   rgba(251, 253, 247, 0.72); /* @kind color */
+  --glass-blur: saturate(1.4) blur(14px); /* @kind other */
+}

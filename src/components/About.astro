@@ -1,0 +1,153 @@
+---
+const canDo = [
+  "功能開發、資料庫、帳號登入、API 串接",
+  "雲端部署、上線、維運",
+  "評估技術可行性、預估成本、建議執行方式",
+];
+---
+
+<section id="about">
+  <div class="wrap about-grid">
+    <div>
+      <span class="ds-eyebrow">// 為什麼找我</span>
+      <h2 class="about-title">我自己是創作者，<br />也是工程師</h2>
+      <p class="about-body">
+        山葵冰角（PingKak），後端工程師，也是 VTuber。我做過三個自己社群在用的工具，從需求、開發到上線維運都一個人包辦——所以我知道怎麼把一個模糊的想法，問成做得出來的東西。
+      </p>
+      <p class="about-sub">不限身份，任何有想法、卡在技術的人，都能找我。</p>
+    </div>
+    <div class="about-cards">
+      <div class="card card-accent">
+        <div class="card-head">
+          <span class="icon-box-sm icon-box-wasabi"><i data-lucide="check-check"></i></span>
+          <h3>服務範圍</h3>
+        </div>
+        <ul class="check-list">
+          {canDo.map((t) => (
+            <li>
+              <span class="check-icon"><i data-lucide="check"></i></span>
+              <span>{t}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="card card-sunken">
+        <div class="card-head">
+          <span class="icon-box-sm icon-box-ink"><i data-lucide="palette"></i></span>
+          <h3>視覺設計的部分</h3>
+        </div>
+        <p class="card-body">
+          我專注在功能和技術，<strong>不負責美術</strong>。你可以自己提供設計稿，或由我協助安排設計師合作（設計費另計）。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about-grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 64px;
+    align-items: start;
+  }
+  .about-title {
+    font-size: var(--fs-h2);
+    color: var(--ink-900);
+    margin: 14px 0 20px;
+    line-height: 1.2;
+  }
+  .about-body {
+    font-size: var(--fs-lg);
+    line-height: 1.8;
+    color: var(--text-body);
+  }
+  .about-sub {
+    font-size: var(--fs-base);
+    line-height: 1.8;
+    color: var(--text-muted);
+    margin-top: 14px;
+  }
+  .about-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .card {
+    position: relative;
+    border-radius: var(--radius-lg);
+    padding: 26px;
+    overflow: hidden;
+  }
+  .card-accent {
+    background: var(--surface-card);
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-sm);
+  }
+  .card-accent::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--wasabi-500);
+  }
+  .card-sunken {
+    background: var(--surface-sunken);
+    border: 1px solid var(--border-subtle);
+  }
+  .card-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .card-head h3 {
+    font-size: var(--fs-h4);
+    color: var(--text-strong);
+    font-weight: 700;
+  }
+  .icon-box-sm {
+    display: inline-flex;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-sm);
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .icon-box-wasabi { background: var(--wasabi-100); color: var(--wasabi-600); }
+  .icon-box-ink { background: var(--ink-100); color: var(--ink-500); }
+  .check-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .check-list li {
+    display: flex;
+    gap: 11px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--text-body);
+  }
+  .check-icon {
+    color: var(--color-primary);
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+  .card-body {
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--text-body);
+  }
+  .card-body strong {
+    color: var(--text-strong);
+  }
+  @media (max-width: 920px) {
+    .about-grid { grid-template-columns: 1fr; gap: 32px; }
+  }
+</style>

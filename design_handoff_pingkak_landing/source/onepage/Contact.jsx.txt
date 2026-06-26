@@ -1,0 +1,56 @@
+// Contact — dark closing section with an enquiry form (channels 待補).
+function Contact() {
+  const { Button, Input, Textarea } = window.FreelanceLandingPageDesignSystem_482ccc;
+  const [sent, setSent] = React.useState(false);
+  return (
+    <section id="contact" style={{ background: 'var(--surface-ink)', paddingTop: 'var(--section-gap)', paddingBottom: 'var(--section-gap)', position: 'relative', overflow: 'hidden' }}>
+      <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(80% 60% at 90% 0%, rgba(56,182,194,0.16), transparent 60%), radial-gradient(70% 60% at 0% 100%, rgba(111,154,42,0.18), transparent 60%)', pointerEvents: 'none' }} />
+      <div className="wrap contact-grid" style={{ position: 'relative', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 56, alignItems: 'center' }}>
+        <div>
+          <span className="ds-eyebrow" style={{ color: 'var(--frost-300)' }}>// 聯絡方式</span>
+          <h2 style={{ fontSize: 'var(--fs-h1)', color: '#fff', margin: '16px 0 20px', lineHeight: 1.15 }}>
+說說你的需求，<br/>我們聊聊怎麼做
+          </h2>
+          <p style={{ fontSize: 'var(--fs-lg)', lineHeight: 1.8, color: 'var(--text-on-dark)', maxWidth: 420, marginBottom: 30 }}>
+            不管是還沒動工的想法，還是做到一半卡住的東西，描述你的狀況，我會回你可行的做法和大概的費用。
+          </p>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+            {[['mail', 'Email', '即將公布'], ['message-circle', 'Discord', '即將公布'], ['github', 'GitHub', 'WasabiPingKak']].map(([ic, label, val]) => (
+              <div key={label} style={{ display: 'flex', alignItems: 'center', gap: 13 }}>
+                <span style={{ display: 'inline-flex', width: 38, height: 38, borderRadius: 'var(--radius-sm)', background: 'rgba(255,255,255,0.07)', color: 'var(--frost-300)', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                  <Icon name={ic} size={18} />
+                </span>
+                <div style={{ display: 'flex', flexDirection: 'column' }}>
+                  <span style={{ fontSize: 12, color: 'var(--ink-400)', fontFamily: 'var(--font-mono)' }}>{label}</span>
+                  <span style={{ fontSize: 15, color: '#fff', fontWeight: 500 }}>{val}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+        {/* form card */}
+        <div style={{ background: 'var(--surface-card)', borderRadius: 'var(--radius-lg)', padding: 32, boxShadow: 'var(--shadow-lg)' }}>
+          {sent ? (
+            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 14, minHeight: 320, textAlign: 'center' }}>
+              <span style={{ display: 'inline-flex', width: 60, height: 60, borderRadius: '50%', background: 'var(--wasabi-100)', color: 'var(--wasabi-600)', alignItems: 'center', justifyContent: 'center' }}>
+                <Icon name="check" size={30} strokeWidth={2.6} />
+              </span>
+              <h3 style={{ fontSize: 'var(--fs-h3)', color: 'var(--ink-900)' }}>收到了，謝謝你！</h3>
+              <p style={{ fontSize: 15, color: 'var(--text-muted)', maxWidth: 280 }}>我會盡快回覆你。（這是設計稿，表單尚未串接）</p>
+              <Button variant="outline" size="sm" onClick={() => setSent(false)}>再填一次</Button>
+            </div>
+          ) : (
+            <form onSubmit={(e) => { e.preventDefault(); setSent(true); }} style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+              <Input label="你的暱稱 / 頻道名稱" placeholder="例如：山葵冰角" required />
+              <Input label="Email 或 Discord" placeholder="方便我回覆你的方式" required />
+              <Textarea label="你的需求 / 卡在哪？" rows={4} placeholder="例如：用 AI 做了一半的點歌頁面，串 OBS 時卡住了…" />
+              <Button type="submit" variant="primary" size="lg" fullWidth iconRight={<Icon name="send" size={17} />}>送出，免費諮詢</Button>
+              <p style={{ fontSize: 12, color: 'var(--text-faint)', textAlign: 'center', margin: 0 }}>聊聊不收費，也不保證一定接案 — 先確認彼此適不適合。</p>
+            </form>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
+Object.assign(window, { Contact });

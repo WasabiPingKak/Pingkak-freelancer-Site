@@ -1,0 +1,46 @@
+// Portfolio — the three live products as ProjectCards.
+function Portfolio() {
+  const { SectionLabel, ProjectCard } = window.FreelanceLandingPageDesignSystem_482ccc;
+  const projects = [
+    {
+      name: 'GeoPingKak', english: 'GEO_RESOURCE_SITE', tone: 'wasabi',
+      tagline: 'GeoGuessr 中文資源站',
+      description: '每日自動更新的遊戲資源站，用 SEO 策略讓 Google 搜得到，不到一年突破萬人。',
+      stats: [{ value: '16,000+', label: '使用者' }, { value: '#1', label: 'Google 流量來源' }],
+      site: 'geopingkak.com', repo: 'github.com/WasabiPingKak/GeoPingKak',
+    },
+    {
+      name: 'VTaxon', english: 'VTUBER_TAXONOMY', tone: 'frost',
+      tagline: 'VTuber 物種圖鑑',
+      description: '將 VTuber 角色形象對應到生物分類學體系，上線首月在社群大量轉發。支援 YouTube / Twitch 雙平台登入。',
+      stats: [{ value: '2,600+', label: '使用者' }, { value: '400+', label: '位創作者收錄' }],
+      site: 'vtaxon.com', repo: 'github.com/WasabiPingKak/VTaxon',
+    },
+    {
+      name: 'VTMap', english: 'CHANNEL_ANALYTICS', tone: 'heat',
+      tagline: '頻道分析與導流工具',
+      description: '面向 VTuber 的頻道數據分析工具，補足 YouTube 缺乏的直播監控功能。',
+      stats: [{ value: '1,500+', label: '使用者' }, { value: '200+', label: '位頻道主授權' }],
+      site: 'vtmap.net', repo: 'github.com/WasabiPingKak/youtube-channel-info-fetcher',
+    },
+  ];
+  return (
+    <section id="work" style={{ paddingTop: 'var(--section-gap)', paddingBottom: 'var(--section-gap)', background: 'var(--surface-card)', borderTop: '1px solid var(--border-subtle)', borderBottom: '1px solid var(--border-subtle)' }}>
+      <div className="wrap">
+        <div style={{ textAlign: 'center', maxWidth: 620, margin: '0 auto 48px' }}>
+          <SectionLabel style={{ justifyContent: 'center' }}>作品集</SectionLabel>
+          <h2 style={{ fontSize: 'var(--fs-h2)', color: 'var(--ink-900)', margin: '14px 0 16px', lineHeight: 1.2 }}>
+            不是概念稿，是真的在跑的產品
+          </h2>
+          <p style={{ fontSize: 'var(--fs-lg)', lineHeight: 1.7, color: 'var(--text-muted)' }}>
+            三個從需求發現到上線維運都我自己包辦的工具，累計超過兩萬人使用。
+          </p>
+        </div>
+        <div className="port-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 22 }}>
+          {projects.map((p) => <ProjectCard key={p.name} {...p} />)}
+        </div>
+      </div>
+    </section>
+  );
+}
+Object.assign(window, { Portfolio });

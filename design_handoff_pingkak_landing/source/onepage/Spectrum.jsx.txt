@@ -1,0 +1,63 @@
+// Spectrum — collaboration depth, from pointing you in the right direction
+// to fully done-for-you. Peer-level, professional framing.
+function Spectrum() {
+  const { SectionLabel } = window.FreelanceLandingPageDesignSystem_482ccc;
+  const modes = [
+    {
+      tone: 'frost', icon: 'compass', kicker: '顧問',
+      title: '指出方向',
+      body: '你自己做、或用 AI 開發到一半卡住。診斷問題在哪、給出可行的下一步，你接手完成。',
+      foot: '技術顧問 · AI 協作顧問',
+    },
+    {
+      tone: 'wasabi', icon: 'handshake', kicker: '協作',
+      title: '你出內容，我做功能',
+      body: '你準備內容與規格方向，我負責功能開發與上線，讓它真的能跑。',
+      foot: '大部分委託落在這裡',
+    },
+    {
+      tone: 'ink', icon: 'package-check', kicker: '全包',
+      title: '完整委託',
+      body: '從開發、上線到維運全程處理，交付一個能直接使用的成品。',
+      foot: '部署代辦 · 完整製作',
+    },
+  ];
+  const tintBg = { wasabi: 'var(--wasabi-100)', frost: 'var(--frost-100)', ink: 'var(--ink-100)' };
+  const tintFg = { wasabi: 'var(--wasabi-600)', frost: 'var(--frost-600)', ink: 'var(--ink-700)' };
+
+  return (
+    <section id="how" style={{ paddingTop: 'var(--section-gap)', paddingBottom: 'var(--section-gap)' }}>
+      <div className="wrap">
+        <div style={{ textAlign: 'center', maxWidth: 620, margin: '0 auto 48px' }}>
+          <SectionLabel style={{ justifyContent: 'center' }}>怎麼合作</SectionLabel>
+          <h2 style={{ fontSize: 'var(--fs-h2)', color: 'var(--ink-900)', margin: '14px 0 16px', lineHeight: 1.2 }}>
+            合作到什麼程度，你來決定
+          </h2>
+          <p style={{ fontSize: 'var(--fs-lg)', lineHeight: 1.7, color: 'var(--text-muted)' }}>
+            不是每件事都得整包外包。從指出方向、分工協作，到完整接手，依你目前的進度選擇。
+          </p>
+        </div>
+        <div className="how-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 20, alignItems: 'stretch' }}>
+          {modes.map((m, i) => (
+            <div key={i} style={{ position: 'relative', display: 'flex', flexDirection: 'column', gap: 14, background: 'var(--surface-card)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-lg)', padding: 28, boxShadow: 'var(--shadow-sm)' }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                <span style={{ display: 'inline-flex', width: 46, height: 46, borderRadius: 'var(--radius-md)', background: tintBg[m.tone], color: tintFg[m.tone], alignItems: 'center', justifyContent: 'center' }}>
+                  <Icon name={m.icon} size={23} />
+                </span>
+                <span style={{ fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '0.1em', color: 'var(--text-faint)', fontWeight: 700 }}>0{i + 1} · {m.kicker}</span>
+              </div>
+              <h3 style={{ fontSize: 'var(--fs-h4)', color: 'var(--text-strong)', fontWeight: 700, marginTop: 2 }}>{m.title}</h3>
+              <p style={{ fontSize: 15, lineHeight: 1.7, color: 'var(--text-body)', flex: 1 }}>{m.body}</p>
+              <span style={{ fontSize: 12.5, color: 'var(--text-muted)', fontFamily: 'var(--font-mono)', paddingTop: 4, borderTop: '1px solid var(--border-subtle)' }}>{m.foot}</span>
+            </div>
+          ))}
+        </div>
+        {/* connecting line note */}
+        <p style={{ textAlign: 'center', marginTop: 28, fontSize: 14, color: 'var(--text-faint)' }}>
+          不確定自己需要哪一種？<a href="#contact" style={{ color: 'var(--text-link)', fontWeight: 700 }}>聊聊就知道</a> —— 諮詢不收費。
+        </p>
+      </div>
+    </section>
+  );
+}
+Object.assign(window, { Spectrum });

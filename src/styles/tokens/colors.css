@@ -1,0 +1,93 @@
+/* ============================================================
+   COLORS — 山葵冰角 PingKak
+   Concept: fresh WASABI green + icy FROST + a sparing spicy HEAT.
+   Cool-tinted neutrals throughout (ink has a faint green-slate
+   cast, never pure gray).
+   ============================================================ */
+:root {
+  /* ---- Wasabi (primary) — natural, slightly yellow-green ---- */
+  --wasabi-50:  #f1f7e7;
+  --wasabi-100: #dfeec5;
+  --wasabi-200: #c6e096;
+  --wasabi-300: #a8cd66;
+  --wasabi-400: #8bb73f;
+  --wasabi-500: #6f9a2a;  /* primary */
+  --wasabi-600: #587d20;
+  --wasabi-700: #45611e;
+  --wasabi-800: #374d1d;
+  --wasabi-900: #2c3e1c;
+
+  /* ---- Frost (secondary) — icy aqua-cyan ---- */
+  --frost-50:  #ecfbfb;
+  --frost-100: #cdf2f4;
+  --frost-200: #a3e6ea;
+  --frost-300: #6fd2da;
+  --frost-400: #38b6c2;
+  --frost-500: #1d97a4;
+  --frost-600: #197883;
+  --frost-700: #1a5f69;
+  --frost-800: #1a4d55;
+  --frost-900: #173f47;
+
+  /* ---- Heat (the spicy kick) — use VERY sparingly ---- */
+  --heat-100: #ffe1d6;
+  --heat-300: #ff9d7d;
+  --heat-500: #f0673c;  /* accent pop */
+  --heat-600: #d24e26;
+
+  /* ---- Ink / cool neutrals (faint green-slate cast) ---- */
+  --ink-900: #161d18;  /* primary text, near-black */
+  --ink-800: #232d26;
+  --ink-700: #36433a;
+  --ink-600: #4e5d52;
+  --ink-500: #6a7a6f;  /* muted text */
+  --ink-400: #8e9c92;
+  --ink-300: #b6c0b8;
+  --ink-200: #d6ddd6;  /* borders */
+  --ink-100: #e8ede7;  /* hairlines / fills */
+  --ink-50:  #f3f6f1;
+
+  /* ---- Frosted surfaces ---- */
+  --white:    #ffffff;
+  --frost-bg: #f6f9f1;  /* page background — pale wasabi-white */
+  --frost-card: #fbfdf7;
+
+  /* ============================================================
+     SEMANTIC ALIASES
+     ============================================================ */
+  --color-primary:        var(--wasabi-500);
+  --color-primary-hover:  var(--wasabi-600);
+  --color-primary-press:  var(--wasabi-700);
+  --color-primary-soft:   var(--wasabi-100);
+  --color-on-primary:     #ffffff;
+
+  --color-accent:         var(--frost-400);
+  --color-accent-soft:    var(--frost-100);
+  --color-heat:           var(--heat-500);
+
+  --text-strong:   var(--ink-900);
+  --text-body:     var(--ink-700);
+  --text-muted:    var(--ink-500);
+  --text-faint:    var(--ink-400);
+  --text-on-dark:  #eef3ea;
+  --text-link:     var(--wasabi-600);
+
+  --surface-page:   var(--frost-bg);
+  --surface-card:   var(--white);
+  --surface-sunken: var(--frost-50);
+  --surface-ink:    var(--ink-900);  /* dark sections */
+  --surface-wasabi: var(--wasabi-500);
+
+  --border-subtle: var(--ink-200);
+  --border-strong: var(--ink-300);
+  --border-focus:  var(--wasabi-400);
+
+  /* category tints (the 7 service groups) */
+  --cat-know:    var(--wasabi-400);
+  --cat-engage:  var(--frost-400);
+  --cat-donate:  #cf5a82;   /* rose — 旗內 / 應援 */
+  --cat-sell:    var(--heat-500);
+  --cat-event:   #b58df0;   /* soft violet */
+  --cat-time:    #e0a92e;   /* amber */
+  --cat-support: var(--ink-500);
+}

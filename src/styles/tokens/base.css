@@ -1,0 +1,47 @@
+/* ============================================================
+   BASE — light resets + helpful utility classes
+   山葵冰角 PingKak
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--fs-base);
+  line-height: var(--lh-normal);
+  color: var(--text-body);
+  background: var(--surface-page);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4 {
+  color: var(--text-strong);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-tight);
+  font-weight: var(--fw-black);
+  margin: 0;
+}
+
+p { margin: 0; text-wrap: pretty; }
+
+a { color: var(--text-link); text-decoration: none; }
+
+::selection { background: var(--wasabi-200); color: var(--ink-900); }
+
+/* mono eyebrow label — the recurring "engineer" tag */
+.ds-eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--color-primary);
+  font-weight: var(--fw-bold);
+}
+
+/* faceted ice-cube highlight, reusable as a decorative corner */
+.ds-facet {
+  background:
+    linear-gradient(135deg, rgba(255,255,255,0.5), rgba(255,255,255,0) 60%),
+    var(--frost-100);
+}

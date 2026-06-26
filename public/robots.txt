@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://wasabipingkak.github.io/Pingkak-freelancer-Site/sitemap-index.xml

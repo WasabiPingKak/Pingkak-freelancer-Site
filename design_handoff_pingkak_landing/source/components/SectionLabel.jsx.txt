@@ -1,0 +1,22 @@
+import React from 'react';
+
+/**
+ * SectionLabel — the recurring mono "engineer" eyebrow above section titles.
+ */
+export function SectionLabel({ children, color = 'var(--color-primary)', prefix = '//', style = {}, ...rest }) {
+  return (
+    <span
+      style={{
+        display: 'inline-flex', alignItems: 'center', gap: '8px',
+        fontFamily: 'var(--font-mono)', fontWeight: 700,
+        fontSize: 'var(--fs-label)', letterSpacing: 'var(--ls-label)',
+        textTransform: 'uppercase', color,
+        ...style,
+      }}
+      {...rest}
+    >
+      {prefix ? <span style={{ opacity: 0.55 }}>{prefix}</span> : null}
+      {children}
+    </span>
+  );
+}

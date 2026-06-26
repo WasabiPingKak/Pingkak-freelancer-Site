@@ -1,0 +1,44 @@
+// Nav — sticky frosted top bar.
+function Nav() {
+  const { Button } = window.FreelanceLandingPageDesignSystem_482ccc;
+  const [scrolled, setScrolled] = React.useState(false);
+  React.useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    window.addEventListener('scroll', onScroll);
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+  const links = [
+    ['服務價格', '#services'], ['怎麼合作', '#how'], ['為什麼找我', '#about'], ['常見問題', '#faq'],
+  ];
+  return (
+    <header style={{
+      position: 'sticky', top: 0, zIndex: 50,
+      background: scrolled ? 'var(--glass-bg)' : 'transparent',
+      backdropFilter: scrolled ? 'var(--glass-blur)' : 'none',
+      WebkitBackdropFilter: scrolled ? 'var(--glass-blur)' : 'none',
+      borderBottom: scrolled ? '1px solid var(--border-subtle)' : '1px solid transparent',
+      transition: 'background var(--dur-base) var(--ease-out), border-color var(--dur-base) var(--ease-out)',
+    }}>
+      <div className="wrap" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: 72 }}>
+        <a href="#top" style={{ display: 'flex', alignItems: 'center', gap: 11, textDecoration: 'none' }}>
+          <img src="../../assets/logo-mark.svg" alt="" style={{ width: 34, height: 34 }} />
+          <span style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.05 }}>
+            <span style={{ fontWeight: 900, fontSize: 17, color: 'var(--ink-900)', letterSpacing: '-0.01em' }}>山葵冰角</span>
+            <span style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: 10, letterSpacing: '0.12em', color: 'var(--color-primary)' }}>PINGKAK</span>
+          </span>
+        </a>
+        <nav style={{ display: 'flex', alignItems: 'center', gap: 30 }}>
+          <div style={{ display: 'flex', gap: 26 }} className="nav-links">
+            {links.map(([label, href]) => (
+              <a key={href} href={href} style={{ fontSize: 15, fontWeight: 500, color: 'var(--text-body)', textDecoration: 'none' }}
+                 onMouseEnter={(e) => e.currentTarget.style.color = 'var(--color-primary)'}
+                 onMouseLeave={(e) => e.currentTarget.style.color = 'var(--text-body)'}>{label}</a>
+            ))}
+          </div>
+          <Button as="a" href="#contact" variant="primary" size="sm">免費諮詢</Button>
+        </nav>
+      </div>
+    </header>
+  );
+}
+Object.assign(window, { Nav });

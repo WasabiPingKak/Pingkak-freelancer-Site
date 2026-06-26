@@ -1,0 +1,10 @@
+/* ============================================================
+   FONTS — 山葵冰角 PingKak
+   Substitution note: no brand font files were provided. These
+   are the closest Google Fonts matches and should be swapped
+   for licensed brand fonts when available.
+   - Noto Sans TC : Traditional-Chinese body + headings
+   - Space Grotesk: Latin display, prices, numerals, wordmark
+   - Space Mono   : engineer / code-flavoured labels
+   ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
