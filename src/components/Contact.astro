@@ -4,6 +4,7 @@ const channels = [
   { icon: "message-circle", label: "Discord", value: "wasabi_pingkak" },
   { icon: "twitter", label: "X (Twitter)", value: "@wasabi_pingkak", href: "https://x.com/wasabi_pingkak" },
   { icon: "github", label: "GitHub", value: "WasabiPingKak", href: "https://github.com/WasabiPingKak" },
+  { icon: "youtube", label: "YouTube", value: "PingKak 山葵冰角", href: "https://www.youtube.com/@PingKak%E5%B1%B1%E8%91%B5%E5%86%B0%E8%A7%92" },
 ];
 ---
 
@@ -32,30 +33,15 @@ const channels = [
         ))}
       </div>
     </div>
-    <div class="contact-form-card" id="contact-form-card">
-      <form class="contact-form" id="contact-form">
-        <label class="form-field">
-          <span class="form-label">你的名字 / 暱稱</span>
-          <input type="text" name="name" placeholder="例如：山葵冰角" required />
-        </label>
-        <label class="form-field">
-          <span class="form-label">Email 或 Discord</span>
-          <input type="text" name="contact" placeholder="方便我回覆你的方式" required />
-        </label>
-        <label class="form-field">
-          <span class="form-label">你的需求 / 卡在哪？</span>
-          <textarea name="message" rows="4" placeholder="例如：用 AI 做了一半的網站，部署的時候卡住了…"></textarea>
-        </label>
-        <button type="submit" class="btn btn-primary btn-lg btn-full">
-          送出，免費諮詢 <i data-lucide="send"></i>
-        </button>
-        <p class="form-disclaimer">聊聊不收費，也不保證一定接案，先確認彼此適不適合。</p>
-      </form>
-      <div class="contact-success" id="contact-success" hidden>
-        <span class="success-icon"><i data-lucide="check"></i></span>
-        <h3>收到了，謝謝你！</h3>
-        <p>我會盡快回覆你。</p>
-        <button class="btn btn-outline btn-sm" id="contact-reset">再填一次</button>
+    <div class="contact-form-card">
+      <div class="contact-cta">
+        <span class="cta-icon"><i data-lucide="message-square-text"></i></span>
+        <h3>免費諮詢</h3>
+        <p>填個簡單的表單，描述你的狀況，我會在幾天內回覆你可行的做法和大概的費用。也可以直接用左邊任何一種方式聯絡我。</p>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSc3qioUS5FuwbuiJb6HPAbKpOAlUFdAoZoYqJMAwe1AdC8-mA/viewform" target="_blank" rel="noreferrer" class="btn btn-primary btn-lg btn-full">
+          填寫諮詢表單 <i data-lucide="external-link"></i>
+        </a>
+
       </div>
     </div>
   </div>
@@ -145,99 +131,37 @@ const channels = [
     padding: 32px;
     box-shadow: var(--shadow-lg);
   }
-  .contact-form {
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-  }
-  .form-field {
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-  }
-  .form-label {
-    font-family: var(--font-sans);
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--text-strong);
-  }
-  .form-field input,
-  .form-field textarea {
-    width: 100%;
-    background: var(--surface-card);
-    border: 1.5px solid var(--border-subtle);
-    border-radius: var(--radius-sm);
-    padding: 12px 14px;
-    font-family: var(--font-sans);
-    font-size: 15px;
-    color: var(--text-strong);
-    outline: none;
-    transition: border-color var(--dur-fast) var(--ease-out),
-      box-shadow var(--dur-fast) var(--ease-out);
-  }
-  .form-field textarea {
-    resize: vertical;
-    line-height: 1.6;
-  }
-  .form-field input:focus,
-  .form-field textarea:focus {
-    border-color: var(--border-focus);
-    box-shadow: var(--ring);
-  }
-  .form-disclaimer {
-    font-size: 12px;
-    color: var(--text-faint);
-    text-align: center;
-  }
-  .contact-success {
+  .contact-cta {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    gap: 14px;
-    min-height: 320px;
     text-align: center;
+    gap: 16px;
+    padding: 16px 0;
   }
-  .success-icon {
+  .cta-icon {
     display: inline-flex;
-    width: 60px;
-    height: 60px;
+    width: 56px;
+    height: 56px;
     border-radius: 50%;
     background: var(--wasabi-100);
     color: var(--wasabi-600);
     align-items: center;
     justify-content: center;
   }
-  .contact-success h3 {
+  .contact-cta h3 {
     font-size: var(--fs-h3);
     color: var(--ink-900);
+    margin: 0;
   }
-  .contact-success p {
+  .contact-cta > p {
     font-size: 15px;
+    line-height: 1.7;
     color: var(--text-muted);
-    max-width: 280px;
+    max-width: 320px;
   }
   @media (max-width: 920px) {
     .contact-grid { grid-template-columns: 1fr; gap: 32px; }
   }
 </style>
 
-<script>
-  const form = document.getElementById("contact-form") as HTMLFormElement | null;
-  const success = document.getElementById("contact-success");
-  const reset = document.getElementById("contact-reset");
-
-  form?.addEventListener("submit", (e) => {
-    e.preventDefault();
-    form.hidden = true;
-    if (success) success.hidden = false;
-  });
-
-  reset?.addEventListener("click", () => {
-    if (success) success.hidden = true;
-    if (form) {
-      form.hidden = false;
-      form.reset();
-    }
-  });
-</script>

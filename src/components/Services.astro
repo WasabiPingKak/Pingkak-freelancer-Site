@@ -28,7 +28,7 @@ const conditions = [
       <span class="ds-eyebrow">// 服務項目與價格</span>
       <h2>從需求出發分類，報價公開透明</h2>
       <p>
-        下面的價格是參考範例，實際報價依需求複雜度調整。不限產業，從個人的小工具到團隊用的系統都能做。
+        這些是我能想到的具體需求跟價格區間，讓你在開口問之前就有個底。實際報價依複雜度調整，不限產業，從個人小工具到團隊系統都能做。
       </p>
     </div>
 
@@ -77,12 +77,29 @@ const conditions = [
                 </div>
                 {item.tiers && (
                   <div class="price-card-tiers">
-                    {item.tiers.map((tier: {price: string, label: string}) => (
+                    {item.tiers.map((tier: {price: string, label: string, features?: string[]}) => (
                       <div class="tier-row">
                         <span class="tier-price">{tier.price}</span>
                         <span class="tier-label">{tier.label}</span>
                       </div>
                     ))}
+                    {item.tiers.some((t: {features?: string[]}) => t.features) && (
+                      <details class="tier-details">
+                        <summary>看更多功能細節</summary>
+                        <div class="tier-details-content">
+                          {item.tiers.map((tier: {price: string, label: string, features?: string[]}) =>
+                            tier.features && (
+                              <div class="tier-detail-group">
+                                <span class="tier-detail-label">{tier.price} {tier.label}</span>
+                                <ul>
+                                  {tier.features.map((f: string) => <li>{f}</li>)}
+                                </ul>
+                              </div>
+                            )
+                          )}
+                        </div>
+                      </details>
+                    )}
                   </div>
                 )}
                 {item.owned && (
@@ -104,8 +121,8 @@ const conditions = [
           <i data-lucide="sparkles"></i>
         </span>
         <div>
-          <h3>這些都是範例——真正的規格由你帶來</h3>
-          <p>需求是你的，不是套餐：不管是個人的小工具、創作者的品牌系統，還是團隊用的後台，都能從零客製。</p>
+          <h3>上面沒列到的也能做</h3>
+          <p>這些只是我想得到的例子，你的需求不一定在裡面。帶著你的想法來聊，我們再一起看怎麼做、大概多少錢。</p>
         </div>
       </div>
       <a href="#contact" class="btn btn-primary btn-md">說說我的需求 <i data-lucide="arrow-right"></i></a>
@@ -242,6 +259,7 @@ const conditions = [
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(248px, 1fr));
     gap: 16px;
+    align-items: start;
   }
   .price-card {
     display: flex;
@@ -323,6 +341,56 @@ const conditions = [
   }
   .tier-label {
     color: var(--text-body);
+  }
+  .tier-details {
+    margin-top: 6px;
+    border-top: 1px dashed var(--border-subtle);
+    padding-top: 6px;
+  }
+  .tier-details summary {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    cursor: pointer;
+    user-select: none;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .tier-details summary::-webkit-details-marker {
+    display: none;
+  }
+  .tier-details summary::before {
+    content: "▸";
+    font-size: 10px;
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+  .tier-details[open] summary::before {
+    transform: rotate(90deg);
+  }
+  .tier-details-content {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 8px;
+  }
+  .tier-detail-group {
+    font-size: 11.5px;
+  }
+  .tier-detail-label {
+    font-weight: 700;
+    color: var(--text-body);
+    font-family: var(--font-mono);
+    font-size: 11px;
+  }
+  .tier-detail-group ul {
+    margin: 2px 0 0;
+    padding-left: 16px;
+    list-style: disc;
+  }
+  .tier-detail-group li {
+    line-height: 1.6;
+    color: var(--text-muted);
   }
   .price-card-owned {
     display: flex;
